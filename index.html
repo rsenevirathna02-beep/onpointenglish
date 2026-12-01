@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>onpointenglish — 2027 Portal</title>
+  <style>
+    :root {
+      --red: #d91b24;
+      --red-dark: #a51118;
+      --black: #111111;
+      --dark-2: #1c1c1e;
+      --white: #ffffff;
+      --gray-bg: #f4f4f6;
+      --border: #e2e2e8;
+      --text: #18181b;
+      --muted: #555555;
+      --ok-bg: #e7f7ed;
+      --ok-text: #146c38;
+      --err-bg: #fdecec;
+      --err-text: #b42318;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--gray-bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: var(--black);
+      color: var(--white);
+      border-bottom: 4px solid var(--red);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--red);
+      display: inline-block;
+    }
+
+    .wa-btn {
+      background: var(--red);
+      color: var(--white);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      background: var(--dark-2);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid #2e2e32;
+    }
+
+    .nav-links a:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .hero {
+      background: linear-gradient(rgba(17,17,17,0.8), rgba(17,17,17,0.9)), url("hero-banner.JPG") center/cover no-repeat;
+      color: var(--white);
+      padding: 34px 18px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: #e4e4e7;
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 11px 17px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-red:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-light {
+      background: var(--white);
+      color: var(--black);
+      border: none;
+      padding: 11px 17px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-gray {
+      background: #e9e9ee;
+      color: var(--black);
+      border: none;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    .section-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--red);
+      display: inline-block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .tt-box {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--red);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .tt-box h3 {
+      font-size: 1.1rem;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+
+    .tt-sub {
+      color: var(--red-dark);
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .tt-group {
+      margin-bottom: 12px;
+    }
+
+    .tt-group-title {
+      font-weight: 800;
+      color: var(--red-dark);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      border-bottom: 1px dashed #ddd;
+      padding-bottom: 3px;
+    }
+
+    .tt-list {
+      list-style: none;
+      font-size: 0.92rem;
+    }
+
+    .tt-list li {
+      padding: 4px 0;
+      border-bottom: 1px solid #f0f0f3;
+    }
+
+    .sys-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    @media (max-width: 640px) {
+      .sys-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .sys-tab-btn {
+      background: #f0f0f4;
+      color: var(--black);
+      border: 1.5px solid var(--border);
+      padding: 10px 8px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .sys-tab-btn.active {
+      background: var(--red);
+      color: var(--white);
+      border-color: var(--red);
+    }
+
+    .sys-panel { display: none; }
+    .sys-panel.active { display: block; }
+
+    .badge {
+      display: inline-block;
+      background: #ffe8ea;
+      color: var(--red-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .field { margin-bottom: 13px; }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d4d4dc;
+      border-radius: 9px;
+      font-size: 0.98rem;
+      background: var(--white);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: none;
+      white-space: pre-line;
+    }
+
+    .msg.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
+    .msg.err { display: block; background: var(--err-bg); color: var(--err-text); }
+
+    .records-wrap {
+      margin-top: 16px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .wa-box {
+      background: #141416;
+      color: var(--white);
+      border-radius: 12px;
+      padding: 16px;
+      border-left: 5px solid var(--red);
+    }
+
+    .wa-num {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #ff6b72;
+      margin: 8px 0;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      background: #fcfcfd;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    details p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #eee;
+    }
+
+    footer {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 22px 16px;
+      margin-top: 30px;
+      border-top: 4px solid var(--red);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="top-bar">
+        <div class="brand"><span class="dot"></span> onpointenglish</div>
+        <a class="wa-btn" href="https://wa.me/94711716943" target="_blank" rel="noopener">WhatsApp: 071 171 69 43</a>
+      </div>
+      <nav class="nav-links">
+        <a href="#timetable">2027 කාලසටහන</a>
+        <a href="#system" onclick="openSysTab('register')">ලියාපදිංචිය</a>
+        <a href="#system" onclick="openSysTab('freecard')">Win your Free Card</a>
+        <a href="#system" onclick="openSysTab('attendance')">Attendance</a>
+        <a href="#system" onclick="openSysTab('records')">Records</a>
+        <a href="#contact">WhatsApp</a>
+        <a href="#faq">ප්‍රශ්න</a>
+        <a href="#gallery">ඡායාරූප</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>2027 onpointenglish කාලසටහන</h1>
+      <p>දැනුම-ගොඩවෙල &amp; Tera - අලව්ව — Theory, Scholarship, Paper Class, Reading &amp; Writing</p>
+      <div class="hero-actions">
+        <a class="btn-red" href="#system" onclick="openSysTab('register')">ලියාපදිංචිය</a>
+        <a class="btn-light" href="#system" onclick="openSysTab('freecard')">Win your Free Card</a>
+        <a class="btn-light" href="#system" onclick="openSysTab('attendance')">Attendance Mark</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- 2027 TIMETABLES -->
+    <section id="timetable" class="section-card">
+      <h2 class="section-title">2027 onpointenglish කාලසටහන</h2>
+
+      <div class="grid-2">
+        <!-- GODAWELA -->
+        <div class="tt-box">
+          <h3>2027 onpointenglish කාලසටහන</h3>
+          <div class="tt-sub">දැනුම-ගොඩවෙල</div>
+
+          <div class="tt-group">
+            <div class="tt-group-title">Theory Class</div>
+            <ul class="tt-list">
+              <li><strong>Grade 6</strong> - සෙන.11:00am - 01:00pm</li>
+              <li><strong>Grade 7</strong> - බ්‍රහස්පතින්දා 05:30pm - 07:30pm</li>
+              <li><strong>Grade 8</strong> - සෙන. 07:00am - 09:00am</li>
+              <li><strong>Grade 9</strong> - අහගරු. 05:30pm - 07:30pm</li>
+              <li><strong>Grade 10</strong> - සෙන. 09:00am - 11:00am</li>
+              <li><strong>Grade 11</strong> - සෙන. 06:00pm - 10:00pm</li>
+            </ul>
+          </div>
+
+          <div class="tt-group">
+            <div class="tt-group-title">English for Scholarship</div>
+            <ul class="tt-list">
+              <li><strong>Grades 1/5</strong> සෙන. 01:00pm - 03:00pm</li>
+            </ul>
+          </div>
+
+          <div class="tt-group">
+            <div class="tt-group-title">09/10/11 Paper Class</div>
+            <ul class="tt-list">
+              <li>සෙන. 03:00pm - 05:00pm</li>
+            </ul>
+          </div>
+
+          <div class="tt-group">
+            <div class="tt-group-title">6/7/8 Reading &amp; Writing Class</div>
+            <ul class="tt-list">
+              <li>සෙන. 05:00pm - 06:00pm</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ALAWWA -->
+        <div class="tt-box">
+          <h3>onpointenglish 2027 කාලසටහන</h3>
+          <div class="tt-sub">Tera - අලව්ව</div>
+
+          <div class="tt-group">
+            <div class="tt-group-title">Theory</div>
+            <ul class="tt-list">
+              <li><strong>Grade 11</strong> ඉරිදා 07:30 - 09:30am</li>
+              <li><strong>Garde 10</strong> ඉරිදා 09:30 - 11:30am</li>
+              <li><strong>Grade 09</strong> ඉරිදා 11:30am- 01:30pm</li>
+              <li><strong>Grade 08</strong> ඉරිදා 01:30 - 03:30pm</li>
+              <li><strong>Grade 07</strong> ඉරිදා 03:30 - 05:30pm</li>
+              <li><strong>Grade 06</strong> ඉරිදා 05:30 - 07:30pm</li>
+            </ul>
+          </div>
+
+          <div class="tt-group">
+            <div class="tt-group-title">Paper Class</div>
+            <ul class="tt-list">
+              <li><strong>Grades 10/11</strong> ඉරිදා 07:30 - 09:30pm</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SYSTEM SECTION -->
+    <section id="system" class="section-card">
+      <h2 class="section-title">ලියාපදිංචිය, Win your Free Card &amp; Attendance</h2>
+
+      <div class="sys-tabs">
+        <button type="button" id="btn-tab-register" class="sys-tab-btn active" onclick="openSysTab('register')">ලියාපදිංචිය</button>
+        <button type="button" id="btn-tab-freecard" class="sys-tab-btn" onclick="openSysTab('freecard')">Win your Free Card</button>
+        <button type="button" id="btn-tab-attendance" class="sys-tab-btn" onclick="openSysTab('attendance')">Attendance</button>
+        <button type="button" id="btn-tab-records" class="sys-tab-btn" onclick="openSysTab('records')">Records</button>
+      </div>
+
+      <!-- 1. ලියාපදිංචිය -->
+      <div id="panel-register" class="sys-panel active">
+        <span class="badge">ලියාපදිංචිය</span>
+        <h3 style="margin-bottom:12px;">ශිෂ්‍ය ලියාපදිංචිය (Student Registration)</h3>
+
+        <form id="registerForm" onsubmit="submitRegister(event, 'regMsg', 'regBtn')">
+          <div class="field">
+            <label>වර්ෂය (Year) *</label>
+            <input type="text" id="regYear" value="2027" required />
+          </div>
+
+          <div class="field">
+            <label>ශිෂ්‍යයාගේ නම (Name) *</label>
+            <input type="text" id="regName" placeholder="නම ඇතුළත් කරන්න" required />
+          </div>
+
+          <div class="field">
+            <label>ශ්‍රේණිය (Grade) *</label>
+            <select id="regGrade" required>
+              <option value="">තෝරන්න</option>
+              <option>Grade 1</option>
+              <option>Grade 5</option>
+              <option>Grade 6</option>
+              <option>Grade 7</option>
+              <option>Grade 8</option>
+              <option>Grade 9</option>
+              <option>Grade 10</option>
+              <option>Grade 11</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>මධ්‍යස්ථානය (Center) *</label>
+            <select id="regCenter" required>
+              <option value="">තෝරන්න</option>
+              <option>දැනුම-ගොඩවෙල</option>
+              <option>Tera - අලව්ව</option>
+              <option>Online</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>ඔබේ අංක 4ක Code එක (Student PIN) *</label>
+            <input type="text" id="regPin" maxlength="4" pattern="\d{4}" placeholder="උදා: 1995" required />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="regBtn" class="btn-red">ලියාපදිංචි කරන්න</button>
+            <button type="reset" class="btn-gray" onclick="clearMsg('regMsg')">හිස් කරන්න</button>
+          </div>
+        </form>
+
+        <div id="regMsg" class="msg"></div>
+      </div>
+
+      <!-- 2. WIN YOUR FREE CARD -->
+      <div id="panel-freecard" class="sys-panel">
+        <span class="badge">WIN YOUR FREE CARD</span>
+        <h3 style="margin-bottom:8px;">Win your Free Card</h3>
+        <p style="color:var(--muted); margin-bottom:14px; font-size:0.93rem;">
+          Free Card සඳහා ලියාපදිංචි වීමට ඔබේ විස්තර සහ අංක 4ක Student PIN එක ඇතුළත් කරන්න.
+        </p>
+
+        <form id="freeCardForm" onsubmit="submitFreeCard(event)">
+          <div class="field">
+            <label>වර්ෂය (Year) *</label>
+            <input type="text" id="fcYear" value="2027" required />
+          </div>
+
+          <div class="field">
+            <label>ශිෂ්‍යයාගේ නම (Name) *</label>
+            <input type="text" id="fcName" placeholder="නම ඇතුළත් කරන්න" required />
+          </div>
+
+          <div class="field">
+            <label>ශ්‍රේණිය (Grade) *</label>
+            <select id="fcGrade" required>
+              <option value="">තෝරන්න</option>
+              <option>Grade 1</option>
+              <option>Grade 5</option>
+              <option>Grade 6</option>
+              <option>Grade 7</option>
+              <option>Grade 8</option>
+              <option>Grade 9</option>
+              <option>Grade 10</option>
+              <option>Grade 11</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>මධ්‍යස්ථානය (Center) *</label>
+            <select id="fcCenter" required>
+              <option value="">තෝරන්න</option>
+              <option>දැනුම-ගොඩවෙල</option>
+              <option>Tera - අලව්ව</option>
+              <option>Online</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>ඔබේ අංක 4ක Code එක (Student PIN) *</label>
+            <input type="text" id="fcPin" maxlength="4" pattern="\d{4}" placeholder="උදා: 1995" required />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="fcBtn" class="btn-red">Win your Free Card Submit කරන්න</button>
+            <button type="reset" class="btn-gray" onclick="clearMsg('fcMsg')">හිස් කරන්න</button>
+          </div>
+        </form>
+
+        <div id="fcMsg" class="msg"></div>
+      </div>
+
+      <!-- 3. ATTENDANCE -->
+      <div id="panel-attendance" class="sys-panel">
+        <span class="badge">ATTENDANCE</span>
+        <h3 style="margin-bottom:12px;">Weekly Attendance Mark</h3>
+
+        <form id="attForm" onsubmit="submitAttendance(event)">
+          <div class="field">
+            <label>Class Passcode *</label>
+            <input type="password" id="attPasscode" placeholder="Passcode ඇතුළත් කරන්න" required />
+          </div>
+
+          <div class="field">
+            <label>වර්ෂය (Year) *</label>
+            <input type="text" id="attYear" value="2027" required />
+          </div>
+
+          <div class="field">
+            <label>ශිෂ්‍යයාගේ නම (Name) *</label>
+            <input type="text" id="attName" placeholder="නම ඇතුළත් කරන්න" required />
+          </div>
+
+          <div class="field">
+            <label>ශ්‍රේණිය (Grade) *</label>
+            <select id="attGrade" required>
+              <option value="">තෝරන්න</option>
+              <option>Grade 1</option>
+              <option>Grade 5</option>
+              <option>Grade 6</option>
+              <option>Grade 7</option>
+              <option>Grade 8</option>
+              <option>Grade 9</option>
+              <option>Grade 10</option>
+              <option>Grade 11</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>මධ්‍යස්ථානය (Center) *</label>
+            <select id="attCenter" required>
+              <option value="">තෝරන්න</option>
+              <option>දැනුම-ගොඩවෙල</option>
+              <option>Tera - අලව්ව</option>
+              <option>Online</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>මාසය (Month) *</label>
+            <input type="text" id="attMonth" placeholder="උදා: January" required />
+          </div>
+
+          <div class="field">
+            <label>සතිය (Week) *</label>
+            <select id="attWeek" required>
+              <option value="">තෝරන්න</option>
+              <option>Week 1</option>
+              <option>Week 2</option>
+              <option>Week 3</option>
+              <option>Week 4</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>ඔබේ අංක 4ක Code එක (Student PIN) *</label>
+            <input type="text" id="attPin" maxlength="4" pattern="\d{4}" placeholder="උදා: 1995" required />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="attBtn" class="btn-red">Attendance Submit කරන්න</button>
+            <button type="reset" class="btn-gray" onclick="clearMsg('attMsg')">හිස් කරන්න</button>
+          </div>
+        </form>
+
+        <div id="attMsg" class="msg"></div>
+      </div>
+
+      <!-- 4. RECORDS -->
+      <div id="panel-records" class="sys-panel">
+        <span class="badge">ADMIN • RECORDS</span>
+        <h3 style="margin-bottom:12px;">View Records</h3>
+
+        <form id="recForm" onsubmit="loadRecords(event)">
+          <div class="field">
+            <label>Admin PIN *</label>
+            <input type="text" id="adminPin" maxlength="4" inputmode="numeric" placeholder="1647 ඇතුළත් කරන්න" required />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="recBtn" class="btn-red">Records බලන්න</button>
+          </div>
+        </form>
+
+        <div id="recMsg" class="msg"></div>
+        <div id="recOutput" class="records-wrap"></div>
+      </div>
+    </section>
+
+    <!-- WHATSAPP CONTACT -->
+    <section id="contact" class="section-card">
+      <h2 class="section-title">WhatsApp සම්බන්ධතාවය</h2>
+      <div class="wa-box">
+        <p>සම්බන්ධවීමට හා onpointenglish Class පිළිබඳ තොරතුරු සදහ සම්බන්ධ කරන්න</p>
+        <div class="wa-num">071 171 69 43</div>
+        <a class="btn-red" href="https://wa.me/94711716943" target="_blank" rel="noopener">WhatsApp හරහා සම්බන්ධ වන්න</a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-card">
+      <h2 class="section-title">නිතර අසන ප්‍රශ්න (FAQ)</h2>
+      <details>
+        <summary>ලියාපදිංචිය සහ Win your Free Card කරන්නේ කොහොමද?</summary>
+        <p>අදාළ tab එක තෝරා Year, Name, Grade, Center, සහ අංක 4ක Student PIN එක ඇතුළත් කර Submit කරන්න.</p>
+      </details>
+      <details>
+        <summary>Attendance mark කළ පසු කුමක් පෙන්වයිද?</summary>
+        <p>Attendance submit වූ වහාම "Attendance සාර්ථකව Submit වුණා!" ලෙස තිරයේ පෙන්වයි.</p>
+      </details>
+      <details>
+        <summary>පන්ති තොරතුරු සඳහා කාවද සම්බන්ධ කරගන්නේ?</summary>
+        <p>සම්බන්ධවීමට හා onpointenglish Class පිළිබඳ තොරතුරු සදහ 071 171 69 43 WhatsApp අංකය සම්බන්ධ කරන්න.</p>
+      </details>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section-card">
+      <h2 class="section-title">ඡායාරූප (Gallery)</h2>
+      <div class="gallery">
+        <img src="bg-poster.PNG" alt="Poster" />
+        <img src="photo-1.JPG" alt="Photo 1" />
+        <img src="photo-2.JPG" alt="Photo 2" />
+        <img src="photo-3.JPG" alt="Photo 3" />
+        <img src="photo-4.JPG" alt="Photo 4" />
+        <img src="photo-5.JPG" alt="Photo 5" />
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    සම්බන්ධවීමට හා onpointenglish Class පිළිබඳ තොරතුරු සදහ සම්බන්ධ කරන්න: <strong>071 171 69 43</strong><br />
+    හීනවලට සෙනෙහසින් ❤️ ENGLISH — Roshana Senevirathna
+  </footer>
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjG6joMYhrwW-RReUmIewaCZTjQSb1f62mMVKbNd1R_veSIDqgBZalRE35MwUbSxJiHw/exec";
+    let cbCounter = 0;
+
+    function openSysTab(name) {
+      ["register", "freecard", "attendance", "records"].forEach(t => {
+        document.getElementById("panel-" + t).classList.toggle("active", t === name);
+        document.getElementById("btn-tab-" + t).classList.toggle("active", t === name);
+      });
+    }
+
+    function jsonpRequest(params, timeoutMs = 15000) {
+      return new Promise((resolve, reject) => {
+        const cbName = "onpoint_cb_" + Date.now() + "_" + (++cbCounter);
+        const script = document.createElement("script");
+        let done = false;
+
+        const timer = setTimeout(() => {
+          if (done) return;
+          done = true;
+          cleanup();
+          reject(new Error("Script load failed (timeout)."));
+        }, timeoutMs);
+
+        function cleanup() {
+          clearTimeout(timer);
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        }
+
+        window[cbName] = function (data) {
+          if (done) return;
+          done = true;
+          cleanup();
+          resolve(data);
+        };
+
+        const query = new URLSearchParams({
+          ...params,
+          callback: cbName
+        });
+
+        script.src = SCRIPT_URL + "?" + query.toString();
+        script.onerror = function () {
+          if (done) return;
+          done = true;
+          cleanup();
+          reject(new Error("Script load failed"));
+        };
+
+        document.body.appendChild(script);
+      });
+    }
+
+    function setMsg(id, text, isOk) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = "msg " + (isOk ? "ok" : "err");
+    }
+
+    function clearMsg(id) {
+      const el = document.getElementById(id);
+      el.textContent = "";
+      el.className = "msg";
+    }
+
+    async function submitRegister(e, msgId, btnId) {
+      e.preventDefault();
+      const btn = document.getElementById(btnId);
+      btn.disabled = true;
+      setMsg(msgId, "Submit වෙමින්...", true);
+
+      try {
+        const res = await jsonpRequest({
+          action: "register",
+          year: document.getElementById("regYear").value.trim(),
+          name: document.getElementById("regName").value.trim(),
+          grade: document.getElementById("regGrade").value.trim(),
+          center: document.getElementById("regCenter").value.trim(),
+          pin: document.getElementById("regPin").value.trim()
+        });
+
+        const text = res.ok
+          ? ("ලියාපදිංචිය සාර්ථකව Submit වුණා! " + (res.message || ""))
+          : (res.message || "දෝෂයක් සිදු වුණා.");
+        setMsg(msgId, text, Boolean(res.ok));
+        if (res.ok) document.getElementById("registerForm").reset();
+      } catch (err) {
+        setMsg(msgId, "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitFreeCard(e) {
+      e.preventDefault();
+      const btn = document.getElementById("fcBtn");
+      btn.disabled = true;
+      setMsg("fcMsg", "Free Card Submit වෙමින්...", true);
+
+      try {
+        const res = await jsonpRequest({
+          action: "register",
+          year: document.getElementById("fcYear").value.trim(),
+          name: document.getElementById("fcName").value.trim(),
+          grade: document.getElementById("fcGrade").value.trim(),
+          center: document.getElementById("fcCenter").value.trim(),
+          pin: document.getElementById("fcPin").value.trim()
+        });
+
+        const text = res.ok
+          ? ("Win your Free Card සාර්ථකව Submit වුණා! " + (res.message || ""))
+          : (res.message || "දෝෂයක් සිදු වුණා.");
+        setMsg("fcMsg", text, Boolean(res.ok));
+        if (res.ok) document.getElementById("freeCardForm").reset();
+      } catch (err) {
+        setMsg("fcMsg", "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitAttendance(e) {
+      e.preventDefault();
+      const btn = document.getElementById("attBtn");
+      btn.disabled = true;
+      setMsg("attMsg", "Attendance Submit වෙමින්...", true);
+
+      try {
+        const res = await jsonpRequest({
+          action: "mark",
+          passcode: document.getElementById("attPasscode").value.trim(),
+          year: document.getElementById("attYear").value.trim(),
+          name: document.getElementById("attName").value.trim(),
+          grade: document.getElementById("attGrade").value.trim(),
+          center: document.getElementById("attCenter").value.trim(),
+          month: document.getElementById("attMonth").value.trim(),
+          week: document.getElementById("attWeek").value.trim(),
+          pin: document.getElementById("attPin").value.trim(),
+          status: "Present"
+        });
+
+        const text = res.ok
+          ? ("Attendance සාර්ථකව Submit වුණා! " + (res.message || ""))
+          : (res.message || "දෝෂයක් සිදු වුණා.");
+        setMsg("attMsg", text, Boolean(res.ok));
+        if (res.ok) document.getElementById("attForm").reset();
+      } catch (err) {
+        setMsg("attMsg", "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function loadRecords(e) {
+      e.preventDefault();
+      const btn = document.getElementById("recBtn");
+      const out = document.getElementById("recOutput");
+      const enteredPin = document.getElementById("adminPin").value.trim();
+
+      btn.disabled = true;
+      out.innerHTML = "";
+      setMsg("recMsg", "Records ලබා ගනිමින්...", true);
+
+      try {
+        const res = await jsonpRequest({
+          action: "records",
+          adminPin: enteredPin
+        });
+
+        if (!res.ok) {
+          setMsg("recMsg", res.message || "Admin PIN එක වැරදියි.", false);
+          return;
+        }
+
+        clearMsg("recMsg");
+        const students = res.students || [];
+        const attendance = res.attendance || [];
+
+        out.innerHTML = `
+          <h3>Registered Students (${students.length})</h3>
+          ${renderTable(students)}
+          <h3 style="margin-top:20px;">Attendance Records (${attendance.length})</h3>
+          ${renderTable(attendance)}
+        `;
+      } catch (err) {
+        setMsg("recMsg", "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderTable(rows) {
+      if (!rows.length) return "<p style='color:#666; margin-top:6px;'>දත්ත නැත.</p>";
+      const headers = Object.keys(rows[0]);
+      const ths = headers.map(h => `<th>${escapeHtml(h)}</th>`).join("");
+      const trs = rows.map(r => {
+        const tds = headers.map(h => `<td>${escapeHtml(String(r[h] ?? ""))}</td>`).join("");
+        return `<tr>${tds}</tr>`;
+      }).join("");
+      return `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+  </script>
+</body>
+</html>
