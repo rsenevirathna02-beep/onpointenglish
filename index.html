@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>onpointenglish — Attendance & Free Card</title>
+  <style>
+    :root {
+      --red: #d91b24;
+      --red-dark: #a61219;
+      --black: #111111;
+      --white: #ffffff;
+      --gray-bg: #f5f5f7;
+      --border: #e2e2e7;
+      --text: #1a1a1a;
+      --muted: #666666;
+      --ok-bg: #e8f7ee;
+      --ok-text: #156f3c;
+      --err-bg: #fdecec;
+      --err-text: #b42318;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--gray-bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 16px 20px;
+      border-bottom: 4px solid var(--red);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--red);
+      display: inline-block;
+    }
+
+    .tabs {
+      max-width: 720px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--white);
+      color: var(--black);
+      border: 1.5px solid var(--border);
+      padding: 11px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--red);
+      color: var(--white);
+      border-color: var(--red);
+    }
+
+    main {
+      max-width: 720px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      display: none;
+    }
+
+    .card.active { display: block; }
+
+    .badge {
+      display: inline-block;
+      background: #ffe8ea;
+      color: var(--red-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      color: var(--black);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #d4d4dc;
+      border-radius: 9px;
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 12px 18px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--red-dark); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #ececef;
+      color: var(--black);
+      border: none;
+      padding: 12px 16px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+      white-space: pre-line;
+    }
+
+    .msg.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
+    .msg.err { display: block; background: var(--err-bg); color: var(--err-text); }
+
+    .records-wrap {
+      margin-top: 18px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    footer {
+      max-width: 720px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-title"><span class="dot"></span> onpointenglish</div>
+      <div style="font-size:0.85rem; opacity:0.85;">Attendance System</div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('register', this)">Free Card</button>
+    <button class="tab-btn" onclick="showTab('attendance', this)">Attendance</button>
+    <button class="tab-btn" onclick="showTab('records', this)">Records</button>
+  </div>
+
+  <main>
+    <!-- 1. FREE CARD REGISTER -->
+    <section id="tab-register" class="card active">
+      <span class="badge">STEP 01 • REGISTER</span>
+      <h2>Free Card Register</h2>
+
+      <form id="registerForm" onsubmit="submitRegister(event)">
+        <div class="field">
+          <label>වර්ෂය (Year) *</label>
+          <input type="text" id="regYear" value="2027" required />
+        </div>
+
+        <div class="field">
+          <label>ශිෂ්‍යයාගේ නම (Name) *</label>
+          <input type="text" id="regName" placeholder="නම ඇතුළත් කරන්න" required />
+        </div>
+
+        <div class="field">
+          <label>ශ්‍රේණිය (Grade) *</label>
+          <select id="regGrade" required>
+            <option value="">තෝරන්න</option>
+            <option>Grade 6</option>
+            <option>Grade 7</option>
+            <option>Grade 8</option>
+            <option>Grade 9</option>
+            <option>Grade 10</option>
+            <option>Grade 11</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>මධ්‍යස්ථානය (Center) *</label>
+          <select id="regCenter" required>
+            <option value="">තෝරන්න</option>
+            <option>Online</option>
+            <option>දැනුම - ගොඩවෙල</option>
+            <option>Tera - අලව්ව</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>ඔබේ අංක 4ක Code එක (Student PIN) *</label>
+          <input type="text" id="regPin" maxlength="4" pattern="\d{4}" placeholder="උදා: 1995" required />
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" id="regBtn" class="btn-primary">Free Card Register කරන්න</button>
+          <button type="reset" class="btn-secondary" onclick="clearMsg('regMsg')">හිස් කරන්න</button>
+        </div>
+      </form>
+
+      <div id="regMsg" class="msg"></div>
+    </section>
+
+    <!-- 2. WEEKLY ATTENDANCE -->
+    <section id="tab-attendance" class="card">
+      <span class="badge">STEP 02 • ATTENDANCE</span>
+      <h2>Weekly Attendance Mark</h2>
+
+      <form id="attForm" onsubmit="submitAttendance(event)">
+        <div class="field">
+          <label>Class Passcode *</label>
+          <input type="password" id="attPasscode" placeholder="Passcode ඇතුළත් කරන්න" required />
+        </div>
+
+        <div class="field">
+          <label>වර්ෂය (Year) *</label>
+          <input type="text" id="attYear" value="2027" required />
+        </div>
+
+        <div class="field">
+          <label>ශිෂ්‍යයාගේ නම (Name) *</label>
+          <input type="text" id="attName" placeholder="නම ඇතුළත් කරන්න" required />
+        </div>
+
+        <div class="field">
+          <label>ශ්‍රේණිය (Grade) *</label>
+          <select id="attGrade" required>
+            <option value="">තෝරන්න</option>
+            <option>Grade 6</option>
+            <option>Grade 7</option>
+            <option>Grade 8</option>
+            <option>Grade 9</option>
+            <option>Grade 10</option>
+            <option>Grade 11</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>මධ්‍යස්ථානය (Center) *</label>
+          <select id="attCenter" required>
+            <option value="">තෝරන්න</option>
+            <option>Online</option>
+            <option>දැනුම - ගොඩවෙල</option>
+            <option>Tera - අලව්ව</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>මාසය (Month) *</label>
+          <input type="text" id="attMonth" placeholder="උදා: January" required />
+        </div>
+
+        <div class="field">
+          <label>සතිය (Week) *</label>
+          <select id="attWeek" required>
+            <option value="">තෝරන්න</option>
+            <option>Week 1</option>
+            <option>Week 2</option>
+            <option>Week 3</option>
+            <option>Week 4</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>ඔබේ අංක 4ක Code එක (Student PIN) *</label>
+          <input type="text" id="attPin" maxlength="4" pattern="\d{4}" placeholder="උදා: 1995" required />
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" id="attBtn" class="btn-primary">Attendance Mark කරන්න</button>
+          <button type="reset" class="btn-secondary" onclick="clearMsg('attMsg')">හිස් කරන්න</button>
+        </div>
+      </form>
+
+      <div id="attMsg" class="msg"></div>
+    </section>
+
+    <!-- 3. ADMIN RECORDS -->
+    <section id="tab-records" class="card">
+      <span class="badge">ADMIN • RECORDS</span>
+      <h2>View Records</h2>
+
+      <form id="recForm" onsubmit="loadRecords(event)">
+        <div class="field">
+          <label>Admin PIN *</label>
+          <input type="password" id="adminPin" maxlength="4" placeholder="Admin PIN ඇතුළත් කරන්න" required />
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" id="recBtn" class="btn-primary">Records බලන්න</button>
+        </div>
+      </form>
+
+      <div id="recMsg" class="msg"></div>
+      <div id="recOutput" class="records-wrap"></div>
+    </section>
+  </main>
+
+  <footer>
+    හීනවලට සෙනෙහසින් ❤️ ENGLISH — Roshana Senevirathna
+  </footer>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjG6joMYhrwW-RReUmIewaCZTjQSb1f62mMVKbNd1R_veSIDqgBZalRE35MwUbSxJiHw/exec";
+
+    let cbCounter = 0;
+
+    function jsonpRequest(params, timeoutMs = 15000) {
+      return new Promise((resolve, reject) => {
+        const cbName = "onpoint_cb_" + Date.now() + "_" + (++cbCounter);
+        const script = document.createElement("script");
+        let done = false;
+
+        const timer = setTimeout(() => {
+          if (done) return;
+          done = true;
+          cleanup();
+          reject(new Error("Script load failed (timeout)."));
+        }, timeoutMs);
+
+        function cleanup() {
+          clearTimeout(timer);
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        }
+
+        window[cbName] = function (data) {
+          if (done) return;
+          done = true;
+          cleanup();
+          resolve(data);
+        };
+
+        const query = new URLSearchParams({
+          ...params,
+          callback: cbName
+        });
+
+        script.src = SCRIPT_URL + "?" + query.toString();
+        script.onerror = function () {
+          if (done) return;
+          done = true;
+          cleanup();
+          reject(new Error("Script load failed"));
+        };
+
+        document.body.appendChild(script);
+      });
+    }
+
+    function showTab(name, btn) {
+      document.querySelectorAll(".card").forEach(c => c.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function setMsg(id, text, isOk) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = "msg " + (isOk ? "ok" : "err");
+    }
+
+    function clearMsg(id) {
+      const el = document.getElementById(id);
+      el.textContent = "";
+      el.className = "msg";
+    }
+
+    async function submitRegister(e) {
+      e.preventDefault();
+      const btn = document.getElementById("regBtn");
+      btn.disabled = true;
+      setMsg("regMsg", "Submit වෙමින්...", true);
+
+      try {
+        const res = await jsonpRequest({
+          action: "register",
+          year: document.getElementById("regYear").value.trim(),
+          name: document.getElementById("regName").value.trim(),
+          grade: document.getElementById("regGrade").value.trim(),
+          center: document.getElementById("regCenter").value.trim(),
+          pin: document.getElementById("regPin").value.trim()
+        });
+
+        setMsg("regMsg", res.message || (res.ok ? "සාර්ථකව ලියාපදිංචි වුණා!" : "දෝෂයක් සිදු වුණා."), Boolean(res.ok));
+        if (res.ok) document.getElementById("registerForm").reset();
+      } catch (err) {
+        setMsg("regMsg", "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitAttendance(e) {
+      e.preventDefault();
+      const btn = document.getElementById("attBtn");
+      btn.disabled = true;
+      setMsg("attMsg", "Submit වෙමින්...", true);
+
+      try {
+        const res = await jsonpRequest({
+          action: "attendance",
+          passcode: document.getElementById("attPasscode").value.trim(),
+          year: document.getElementById("attYear").value.trim(),
+          name: document.getElementById("attName").value.trim(),
+          grade: document.getElementById("attGrade").value.trim(),
+          center: document.getElementById("attCenter").value.trim(),
+          month: document.getElementById("attMonth").value.trim(),
+          week: document.getElementById("attWeek").value.trim(),
+          pin: document.getElementById("attPin").value.trim()
+        });
+
+        setMsg("attMsg", res.message || (res.ok ? "Attendance සටහන් වුණා!" : "දෝෂයක් සිදු වුණා."), Boolean(res.ok));
+        if (res.ok) document.getElementById("attForm").reset();
+      } catch (err) {
+        setMsg("attMsg", "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function loadRecords(e) {
+      e.preventDefault();
+      const btn = document.getElementById("recBtn");
+      const out = document.getElementById("recOutput");
+      btn.disabled = true;
+      out.innerHTML = "";
+      setMsg("recMsg", "Records ලබා ගනිමින්...", true);
+
+      try {
+        const res = await jsonpRequest({
+          action: "records",
+          pin: document.getElementById("adminPin").value.trim()
+        });
+
+        if (!res.ok) {
+          setMsg("recMsg", res.message || "Records ලබා ගත නොහැක.", false);
+          return;
+        }
+
+        clearMsg("recMsg");
+        const students = res.students || [];
+        const attendance = res.attendance || [];
+
+        out.innerHTML = `
+          <h3>Registered Students (${students.length})</h3>
+          ${renderTable(students)}
+          <h3 style="margin-top:20px;">Attendance Records (${attendance.length})</h3>
+          ${renderTable(attendance)}
+        `;
+      } catch (err) {
+        setMsg("recMsg", "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderTable(rows) {
+      if (!rows.length) return "<p style='color:#666; margin-top:6px;'>දත්ත නැත.</p>";
+      const headers = Object.keys(rows[0]);
+      const ths = headers.map(h => `<th>${escapeHtml(h)}</th>`).join("");
+      const trs = rows.map(r => {
+        const tds = headers.map(h => `<td>${escapeHtml(String(r[h] ?? ""))}</td>`).join("");
+        return `<tr>${tds}</tr>`;
+      }).join("");
+      return `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+  </script>
+</body>
+</html>
