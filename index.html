@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>onpointenglish | 2027 Class Timetable & Registration</title>
+  <meta property="og:title" content="onpointenglish | 2027 පන්ති කාලසටහන" />
+  <meta property="og:description" content="දැනුම - ගොඩවෙල, Tera - අලව්ව සහ Online Class (මුළු ලංකාවටම) 2027 ඉංග්‍රීසි පන්ති කාලසටහන සහ ලියාපදිංචිය." />
+  <meta property="og:image" content="https://onpointenglish.vercel.app/hero-banner.JPG" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #d90429; --red-dark: #9e001b; --red-soft: rgba(217, 4, 41, 0.12);
+      --black: #111111; --dark-2: #191919; --white: #ffffff; --bg: #121214;
+      --text: #141414; --muted: #4b4b52; --border: #e3e3e7;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.22); --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; position: relative; }
+    .page-bg-layer { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: var(--bg); }
+    .page-bg-layer img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; opacity: 0.62; }
+    .page-bg-scrim { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(17,17,17,0.45) 0%, rgba(17,17,17,0.62) 55%, rgba(17,17,17,0.74) 100%); }
+    .pop-reveal { opacity: 0; transform: scale(0.88) translateY(22px); transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.54s cubic-bezier(0.22, 1, 0.36, 1); }
+    .pop-reveal.is-visible { opacity: 1; transform: scale(1) translateY(0); }
+    .topbar { position: sticky; top: 0; z-index: 100; background: rgba(17,17,17,0.96); backdrop-filter: blur(12px); border-bottom: 2px solid var(--red); color: var(--white); }
+    .topbar-inner { max-width: 1160px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); font-weight: 800; font-size: 1.18rem; }
+    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 5px rgba(217,4,41,0.28); }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-links a { color: #eee; text-decoration: none; font-size: 0.87rem; font-weight: 600; padding: 7px 11px; border-radius: 999px; }
+    .btn-wa-top { background: var(--red); color: #fff !important; font-weight: 700 !important; }
+    .hero { position: relative; background: rgba(17,17,17,0.72); color: var(--white); overflow: hidden; border-bottom: 4px solid var(--red); }
+    .hero-bg { position: relative; min-height: 440px; display: flex; align-items: center; }
+    .hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.62; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(17,17,17,0.84) 0%, rgba(17,17,17,0.62) 60%, rgba(17,17,17,0.44) 100%); }
+    .hero-content { position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; padding: 48px 20px; width: 100%; }
+    .badge-2027 { display: inline-block; background: var(--red); color: #fff; font-weight: 800; font-size: 0.84rem; padding: 6px 15px; border-radius: 999px; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(1.9rem, 4.3vw, 3rem); font-weight: 800; line-height: 1.16; max-width: 790px; margin-bottom: 12px; }
+    .hero p { font-size: 1.04rem; color: #f2f2f5; max-width: 690px; margin-bottom: 24px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 0.94rem; text-decoration: none; border: none; cursor: pointer; }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-outline { background: rgba(17,17,17,0.55); color: #fff; border: 1px solid rgba(255,255,255,0.45); }
+    .btn-dark { background: var(--black); color: #fff; }
+    .btn-light { background: #ececee; color: var(--black); }
+    .container { max-width: 1160px; margin: 0 auto; padding: 40px 20px; position: relative; z-index: 1; }
+    .section-block { margin-bottom: 48px; scroll-margin-top: 78px; }
+    .section-head { margin-bottom: 20px; background: rgba(17,17,17,0.85); border-left: 4px solid var(--red); padding: 14px 18px; border-radius: 14px; }
+    .section-title { font-size: clamp(1.42rem, 2.7vw, 2rem); font-weight: 800; color: var(--white); padding-bottom: 8px; position: relative; }
+    .section-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 62px; height: 4px; background: var(--red); border-radius: 4px; }
+    .section-sub { color: #e0e0e6; font-size: 0.95rem; margin-top: 8px; }
+    .notice-strip { background: var(--red); color: #fff; border-radius: 14px; padding: 13px 18px; font-weight: 800; font-size: 0.93rem; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .notice-pill { background: var(--black); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; }
+    .stats-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .stat-box { background: rgba(255,255,255,0.94); border: 1px solid var(--border); border-bottom: 3px solid var(--red); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
+    .stat-num { font-size: 1.28rem; font-weight: 800; color: var(--red); }
+    .stat-label { font-size: 0.86rem; font-weight: 700; color: var(--black); margin-top: 4px; }
+    .mentor-banner { background: linear-gradient(120deg, rgba(17,17,17,0.94) 0%, rgba(28,28,31,0.94) 62%, rgba(44,5,12,0.94) 100%); color: var(--white); border-radius: var(--radius); padding: 26px; border: 1px solid rgba(255,255,255,0.12); border-left: 6px solid var(--red); box-shadow: var(--shadow); margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .subject-highlight { display: inline-block; background: var(--red); color: #fff; font-weight: 800; font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; }
+    .mentor-banner h3 { font-size: clamp(1.35rem, 2.5vw, 1.75rem); font-weight: 800; margin-bottom: 6px; color: #fff; }
+    .mentor-banner .name-sub { color: #ff6b81; font-weight: 800; font-size: 0.96rem; margin-bottom: 6px; }
+    .mentor-banner p { color: #e2e2e6; font-size: 0.95rem; max-width: 680px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: rgba(255,255,255,0.94); border: 1px solid var(--border); border-top: 4px solid var(--black); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+    .card.accent-red { border-top-color: var(--red); }
+    .card-tag { display: inline-block; font-size: 0.78rem; font-weight: 800; color: var(--red); background: var(--red-soft); padding: 4px 11px; border-radius: 999px; margin-bottom: 8px; }
+    .card h3 { font-size: 1.16rem; font-weight: 800; margin-bottom: 6px; color: var(--black); }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .filter-panel { background: rgba(255,255,255,0.94); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .search-input { width: 100%; padding: 11px 14px; border-radius: 11px; border: 1.5px solid #d4d4da; background: #fafafa; font-family: inherit; font-size: 0.94rem; color: var(--text); }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .filter-label { font-size: 0.85rem; font-weight: 800; color: var(--black); margin-right: 4px; }
+    .filter-btn, .grade-btn { padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--black); background: var(--white); color: var(--black); font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+    .filter-btn.active { background: var(--red); border-color: var(--red); color: var(--white); }
+    .grade-btn { padding: 6px 12px; font-size: 0.82rem; border-color: #c9c9cf; }
+    .grade-btn.active { background: var(--black); border-color: var(--black); color: var(--white); }
+    .timetable-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 22px; }
+    .day-card { background: rgba(255,255,255,0.95); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow); }
+    .day-card.hidden { display: none; }
+    .day-header { background: var(--black); color: #fff; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 3px solid var(--red); }
+    .day-header h3 { font-size: 1.12rem; font-weight: 800; }
+    .day-venue { font-size: 0.8rem; font-weight: 700; background: var(--red); padding: 4px 11px; border-radius: 999px; }
+    .group-label { background: #fafafa; color: var(--black); font-weight: 800; font-size: 0.88rem; padding: 9px 20px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+    .slot-list { list-style: none; padding: 8px 20px 14px; }
+    .slot-list li { padding: 10px; border-bottom: 1px dashed #e5e5e5; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-radius: 10px; cursor: pointer; }
+    .slot-list li.hidden-slot { display: none; }
+    .slot-list li.grade-match { background: rgba(217, 4, 41, 0.09); box-shadow: inset 3px 0 0 var(--red); }
+    .slot-list li.grade-dim { opacity: 0.42; }
+    .slot-name { font-weight: 700; color: var(--black); font-size: 0.95rem; }
+    .slot-time { font-weight: 800; color: var(--red); font-size: 0.84rem; background: var(--red-soft); padding: 4px 10px; border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div class="page-bg-layer" aria-hidden="true"><img src="bg-poster.PNG" alt="" /></div>
+  <div class="page-bg-scrim" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand"><span class="brand-dot"></span><span>onpointenglish</span></a>
+      <nav class="nav-links">
+        <a href="#venues">මධ්‍යස්ථාන</a>
+        <a href="#timetable">කාලසටහන</a>
+        <a href="#register">ලියාපදිංචිය</a>
+        <a href="#online-register">Online</a>
+        <a href="#free-card">Free Card</a>
+        <a href="#faq">ප්‍රශ්න</a>
+        <a href="#gallery">ඡායාරූප</a>
+        <a href="https://wa.me/94711716943?text=Hello%20onpointenglish%2C%20I%20would%20like%20to%20register%20for%202027%20English%20classes." target="_blank" rel="noopener" class="btn-wa-top">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="hero-bg">
+      <img src="hero-banner.JPG" alt="onpointenglish 2027 English Classes" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="badge-2027">2027 නව පන්ති ආරම්භය</span>
+        <h1>onpointenglish — 2027 පන්ති කාලසටහන</h1>
+        <p>දැනුම - ගොඩවෙල, Tera - අලව්ව සහ Online Class (මුළු ලංකාවටම) — Theory, Scholarship, Paper &amp; Reading/Writing පන්ති.</p>
+        <div class="hero-actions">
+          <a href="#timetable" class="btn btn-primary">2027 කාලසටහන බලන්න</a>
+          <a href="#register" class="btn btn-outline">පන්ති ලියාපදිංචිය</a>
+          <a href="#free-card" class="btn btn-outline">Free Card Attendance</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="notice-strip pop-reveal">
+      <span>2027 නව පන්ති සඳහා ශිෂ්‍ය ලියාපදිංචිය දැන් ආරම්භ වී ඇත</span>
+      <span class="notice-pill">071 171 6943</span>
+    </div>
+
+    <div class="stats-strip">
+      <div class="stat-box pop-reveal"><div class="stat-num">Grades 1 – 11</div><div class="stat-label">සියලු ශ්‍රේණි සඳහා පන්ති</div></div>
+      <div class="stat-box pop-reveal"><div class="stat-num">2 Centres + Online</div><div class="stat-label">ගොඩවෙල, අලව්ව &amp; මුළු ලංකාවටම</div></div>
+      <div class="stat-box pop-reveal"><div class="stat-num">4 Class Types</div><div class="stat-label">Theory • Scholarship • Paper • R/W</div></div>
+      <div class="stat-box pop-reveal"><div class="stat-num">Instant WhatsApp</div><div class="stat-label">පහසු Online &amp; Centre Registration</div></div>
+    </div>
+
+    <div class="mentor-banner pop-reveal">
+      <div>
+        <span class="subject-highlight">SUBJECT : ENGLISH</span>
+        <h3>රෝෂණ සෙනෙවිරත්න</h3>
+        <div class="name-sub">Roshana Senevirathna • onpointenglish</div>
+        <p>පැහැදිලි ඉගැන්වීම් රටාව, පුහුණු ප්‍රශ්න පත්‍ර (Paper Class) සහ කියවීම හා ලිවීමේ පුහුණුව සමඟ 2027 නව පන්ති — මධ්‍යස්ථාන සහ මුළු ලංකාවටම Online.</p>
+      </div>
+      <a href="#online-register" class="btn btn-primary">Online සම්බන්ධ වන්න</a>
+    </div>
+
+    <section id="venues" class="section-block" data-toast="පන්ති මධ්‍යස්ථාන">
+      <div class="section-head pop-reveal"><div><h2 class="section-title">පන්ති මධ්‍යස්ථාන හා Online පන්ති</h2><p class="section-sub">2027 නව වර්ෂය සඳහා පන්ති පැවැත්වෙන මධ්‍යස්ථාන සහ මුළු ලංකාවටම Online පන්ති</p></div></div>
+      <div class="grid-3">
+        <article class="card accent-red pop-reveal"><span class="card-tag">අඟහරුවාදා / බ්‍රහස්පතින්දා / සෙනසුරාදා</span><h3>දැනුම - ගොඩවෙල</h3><p>Theory Class (Grades 6–11), English for Scholarship (Grades 1/5), 09/10/11 Paper Class සහ 6/7/8 Reading &amp; Writing Class.</p></article>
+        <article class="card pop-reveal"><span class="card-tag">ඉරිදා</span><h3>Tera - අලව්ව</h3><p>Theory (Grades 6–11) සහ Grades 10/11 Paper Class.</p></article>
+        <article class="card accent-red pop-reveal"><span class="card-tag">මුළු ලංකාවටම</span><h3>Online Class - මුළු ලංකාවටම</h3><p>දිවයිනේ ඕනෑම ප්‍රදේශයක සිට සම්බන්ධ විය හැකි Online පන්ති — පන්ති වේලාවන් සඳහා වෙනම Online ලියාපදිංචිය.</p></article>
+      </div>
+    </section>
+
+    <section id="timetable" class="section-block" data-toast="2027 කාල සටහන">
+      <div class="section-head pop-reveal"><div><h2 class="section-title">2027 කාලසටහන</h2><p class="section-sub">Search කරන්න, ශ්‍රේණිය තෝරන්න, නැත්නම් ඕනෑම පන්තියක් tap කර form එකට යන්න</p></div></div>
+      <div class="filter-panel pop-reveal">
+        <input type="search" id="slotSearch" class="search-input" placeholder="Search කරන්න: උදා. Grade 9, ඉරිදා, Paper, Scholarship..." />
+        <div class="filter-bar">
+          <span class="filter-label">මධ්‍යස්ථානය:</span>
+          <button type="button" class="filter-btn active" data-filter="all">සියල්ල (All)</button>
+          <button type="button" class="filter-btn" data-filter="godawela">දැනුම - ගොඩවෙල</button>
+          <button type="button" class="filter-btn" data-filter="alawwa">Tera - අලව්ව</button>
+        </div>
+        <div class="filter-bar">
+          <span class="filter-label">ශ්‍රේණිය:</span>
+          <button type="button" class="grade-btn active" data-grade="all">All Grades</button>
+          <button type="button" class="grade-btn" data-grade="1/5">1/5</button>
+          <button type="button" class="grade-btn" data-grade="6">Grade 6</button>
+          <button type="button" class="grade-btn" data-grade="7">Grade 7</button>
+          <button type="button" class="grade-btn" data-grade="8">Grade 8</button>
+          <button type="button" class="grade-btn" data-grade="9">Grade 9</button>
+          <button type="button" class="grade-btn" data-grade="10">Grade 10</button>
+          <button type="button" class="grade-btn" data-grade="11">Grade 11</button>
+        </div>
+      </div>
+      <div class="timetable-grid">
+        <div class="day-card pop-reveal" data-center-card="godawela">
+          <div class="day-header"><h3>දැනුම - ගොඩවෙල</h3><span class="day-venue">2027 Timetable</span></div>
+          <div class="group-label">Theory Class</div>
+          <ul class="slot-list">
+            <li data-grades="6" data-center-val="දැනුම - ගොඩවෙල" data-grade-val="Grade 6" data-type-val="Theory Class"><span class="slot-name">Grade 6</span><span class="slot-time">සෙන. 11:00am - 01:00pm</span></li>
+            <li data-grades="7" data-center-val="දැනුම - ගොඩවෙල" data-grade-val="Grade 7" data-type-val="Theory Class"><span class="slot-name">Grade 7</span><span class="slot-time">බ්‍රහස්පතින්දා 05:30pm - 07:30pm</span></li>
+            <li data-grades="8" data-center-val="දැනුම - ගොඩවෙල" data-grade-val="Grade 8" data-type-val="Theory Class"><span class="slot-name">Grade 8</span><span class="slot-time">සෙන. 07:00am - 09:00am</span></li>
+            <li data-grades="9" data-center-val="දැනුම - ගොඩවෙල" data-grade-val="Grade 9" data-type-val="Theory Class"><span class="slot-name">Grade 9</span><span class="slot-time">අඟහරු. 05:30pm - 07:30pm</span></li>
+            <li data-grades="10" data-center-val="දැනුම - ගොඩවෙල" data-grade-val="Grade 10" data-type-val="Theory Class"><span class="slot-name">Grade 10</span><span class="slot-time">සෙන. 09:00am - 11:00am</span></li>
+            <li data-grades="11" data-center-val="දැනුම - ගොඩවෙල" data-grade-val="Grade 11" data-type-val="Theory Class"><span class="slot-name">Grade 11</span><span class="slot-time">සෙන. 06:00pm - 10:00pm</span></li>
+          </ul>
+          <div class="group-label">English for Scholarship</div>
+          <ul class="slot-list"><li data-grades="1/5" data-center-val="දැනුම - ගොඩවෙල" data-grade-val="Grades 1/5 (Scholarship)" data-type-val="English for Scholarship"><span class="slot-name">Grades 1/5</span><span class="slot-time">සෙන. 01:00pm - 03:00pm</span></li></ul>
+          <div class="group-label">09/10/11 Paper Class</div>
+          <ul class="slot-list"><li data-grades="9,10,11" data-center-val="දැනුම - ගොඩවෙල" data-grade-val="Grade 10" data-type-val="Paper Class"><span class="slot-name">09/10/11 Paper Class</span><span class="slot-time">සෙන. 03:00pm - 05:00pm</span></li></ul>
+          <div class="group-label">6/7/8 Reading &amp; Writing Class</div>
+          <ul class="slot-list"><li data-grades="6,7,8" data-center-val="දැනුම - ගොඩවෙල" data-grade-val="Grade 7" data-type-val="6/7/8 Reading & Writing Class"><span class="slot-name">6/7/8 Reading &amp; Writing Class</span><span class="slot-time">සෙන. 05:00pm - 06:00pm</span></li></ul>
+        </div>
+        <div class="day-card pop-reveal" data-center-card="alawwa">
+          <div class="day-header"><h3>Tera - අලව්ව</h3><span class="day-venue">ඉරිදා</span></div>
+          <div class="group-label">Theory</div>
+          <ul class="slot-list">
+            <li data-grades="11" data-center-val="Tera - අලව්ව" data-grade-val="Grade 11" data-type-val="Theory Class"><span class="slot-name">Grade 11</span><span class="slot-time">ඉරිදා 07:30 - 09:30am</span></li>
+            <li data-grades="10" data-center-val="Tera - අලව්ව" data-grade-val="Grade 10" data-type-val="Theory Class"><span class="slot-name">Grade 10</span><span class="slot-time">ඉරිදා 09:30 - 11:30am</span></li>
+            <li data-grades="9" data-center-val="Tera - අලව්ව" data-grade-val="Grade 9" data-type-val="Theory Class"><span class="slot-name">Grade 09</span><span class="slot-time">ඉරිදා 11:30am - 01:30pm</span></li>
+            <li data-grades="8" data-center-val="Tera - අලව්ව" data-grade-val="Grade 8" data-type-val="Theory Class"><span class="slot-name">Grade 08</span><span class="slot-time">ඉරිදා 01:30 - 03:30pm</span></li>
+            <li data-grades="7" data-center-val="Tera - අලව්ව" data-grade-val="Grade 7" data-type-val="Theory Class"><span class="slot-name">Grade 07</span><span class="slot-time">ඉරිදා 03:30 - 05:30pm</span></li>
+            <li data-grades="6" data-center-val="Tera - අලව්ව" data-grade-val="Grade 6" data-type-val="Theory Class"><span class="slot-name">Grade 06</span><span class="slot-time">ඉරිදා 05:30 - 07:30pm</span></li>
+          </ul>
+          <div class="group-label">Paper Class</div>
+          <ul class="slot-list"><li data-grades="10,11" data-center-val="Tera - අලව්ව" data-grade-val="Grade 11" data-type-val="Paper Class"><span class="slot-name">Grades 10/11</span><span class="slot-time">ඉරිදා 07:30 - 09:30pm</span></li></ul>
+        </div>
+      </div>
+    </section>
+    <style>
+      .reg-card { background: rgba(255,255,255,0.95); border-radius: var(--radius); border: 1px solid var(--border); border-top: 5px solid var(--red); padding: 24px; box-shadow: var(--shadow); }
+      .reg-card.online-card { border-top-color: var(--black); }
+      .reg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 16px; }
+      .field { display: flex; flex-direction: column; gap: 6px; }
+      .field label { font-size: 0.9rem; font-weight: 700; color: var(--black); }
+      .field input, .field select, .field textarea { width: 100%; padding: 12px 13px; border-radius: 11px; border: 1.5px solid #d8d8dc; background: #fafafa; color: var(--text); font-family: inherit; font-size: 0.95rem; }
+      .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--red); background: #fff; }
+      .msg-preview { background: #141414; color: #f2f2f2; border-left: 4px solid var(--red); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; font-size: 0.86rem; white-space: pre-line; line-height: 1.55; }
+      .msg-preview-title { font-size: 0.76rem; font-weight: 800; color: #ff6b81; text-transform: uppercase; margin-bottom: 6px; }
+      .form-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+      .freecard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 22px; }
+      .fc-status { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; display: none; }
+      .fc-status.ok { display: block; background: rgba(20,140,75,0.12); color: #0e6b36; border-left: 4px solid #148c4b; }
+      .fc-status.err { display: block; background: var(--red-soft); color: var(--red-dark); border-left: 4px solid var(--red); }
+      .done-badge { display: inline-block; background: #148c4b; color: #fff; font-weight: 800; font-size: 0.82rem; padding: 5px 14px; border-radius: 999px; margin-bottom: 10px; }
+      .done-summary { background: #f6f6f8; border-left: 4px solid #148c4b; border-radius: 12px; padding: 14px 16px; margin: 12px 0 18px; font-size: 0.92rem; color: var(--black); }
+      .done-summary p { margin-bottom: 6px; }
+      .admin-box { margin-top: 22px; }
+      .admin-table-wrap { overflow-x: auto; margin-top: 14px; }
+      .admin-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: #fff; border-radius: 12px; overflow: hidden; }
+      .admin-table th, .admin-table td { padding: 10px 12px; border-bottom: 1px solid #e6e6ea; text-align: left; }
+      .admin-table th { background: var(--black); color: #fff; font-weight: 800; }
+      .faq-list { display: flex; flex-direction: column; gap: 12px; }
+      .faq-item { background: rgba(255,255,255,0.95); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+      .faq-q { width: 100%; background: transparent; border: none; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-family: inherit; font-size: 0.97rem; font-weight: 800; color: var(--black); cursor: pointer; }
+      .faq-q span.plus { color: var(--red); font-size: 1.25rem; font-weight: 800; }
+      .faq-a { display: none; padding: 12px 20px 16px; color: var(--muted); font-size: 0.93rem; border-top: 1px dashed #ececef; }
+      .faq-item.open .faq-a { display: block; }
+      .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+      .photo-card { position: relative; background: var(--black); border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; cursor: pointer; box-shadow: var(--shadow); }
+      .photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .photo-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 12px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 0.84rem; font-weight: 600; }
+      footer { position: relative; z-index: 1; background: var(--black); color: #fff; border-top: 4px solid var(--red); padding: 38px 20px; text-align: center; }
+      footer p { color: #ccc; font-size: 0.93rem; margin-bottom: 6px; }
+      .footer-tagline { color: #fff; font-weight: 800; margin-top: 10px; font-size: 1rem; }
+      .back-top { position: fixed; right: 18px; bottom: 22px; width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff; border: 2px solid #fff; font-size: 1.15rem; font-weight: 800; cursor: pointer; z-index: 850; display: none; align-items: center; justify-content: center; }
+      .back-top.visible { display: flex; }
+      .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 120px); background: var(--black); color: #fff; border: 1px solid var(--red); border-left: 5px solid var(--red); padding: 12px 18px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; z-index: 900; opacity: 0; transition: 0.3s; max-width: 92vw; text-align: center; }
+      .toast.show { transform: translate(-50%, 0); opacity: 1; }
+      .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.82); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 1000; }
+      .modal-backdrop.open { display: flex; }
+      .modal-box { background: #fff; color: var(--text); border-radius: 18px; max-width: 560px; width: 100%; max-height: 88vh; overflow-y: auto; border-top: 5px solid var(--red); }
+      .modal-box.photo-modal { background: var(--dark-2); color: #fff; max-width: 780px; }
+      .modal-head { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(128,128,128,0.2); }
+      .modal-head h3 { font-size: 1.12rem; font-weight: 800; }
+      .modal-close { background: rgba(217,4,41,0.12); color: var(--red); border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; font-weight: 800; cursor: pointer; }
+      .photo-modal .modal-close { background: rgba(255,255,255,0.14); color: #fff; }
+      .modal-body { padding: 20px; }
+      .modal-body img { width: 100%; max-height: 60vh; object-fit: contain; border-radius: 10px; background: #0d0d0d; margin-bottom: 12px; }
+    </style>
+
+    <section id="register" class="section-block" data-toast="ශිෂ්‍ය ලියාපදිංචිය">
+      <div class="section-head pop-reveal"><div><h2 class="section-title">ශිෂ්‍ය ලියාපදිංචිය (WhatsApp)</h2><p class="section-sub">දැනුම - ගොඩවෙල / Tera - අලව්ව පන්ති සඳහා විස්තර පුරවා WhatsApp වෙත යවන්න</p></div></div>
+      <form id="waRegForm" class="reg-card pop-reveal">
+        <div class="reg-grid">
+          <div class="field"><label for="stName">ශිෂ්‍යයාගේ සම්පූර්ණ නම *</label><input type="text" id="stName" required placeholder="උදා: Kasun Perera" /></div>
+          <div class="field"><label for="stGrade">ශ්‍රේණිය (Grade) *</label><select id="stGrade" required><option value="">තෝරන්න</option><option value="Grades 1/5 (Scholarship)">Grades 1/5 (Scholarship)</option><option value="Grade 6">Grade 6</option><option value="Grade 7">Grade 7</option><option value="Grade 8">Grade 8</option><option value="Grade 9">Grade 9</option><option value="Grade 10">Grade 10</option><option value="Grade 11">Grade 11</option></select></div>
+          <div class="field"><label for="stCenter">මධ්‍යස්ථානය *</label><select id="stCenter" required><option value="">තෝරන්න</option><option value="දැනුම - ගොඩවෙල">දැනුම - ගොඩවෙල</option><option value="Tera - අලව්ව">Tera - අලව්ව</option></select></div>
+          <div class="field"><label for="stClassType">පන්ති වර්ගය *</label><select id="stClassType" required><option value="">තෝරන්න</option><option value="Theory Class">Theory Class</option><option value="English for Scholarship">English for Scholarship</option><option value="Paper Class">Paper Class</option><option value="6/7/8 Reading & Writing Class">6/7/8 Reading &amp; Writing Class</option></select></div>
+          <div class="field"><label for="stPhone">දුරකථන / WhatsApp අංකය *</label><input type="tel" id="stPhone" required placeholder="07X XXX XXXX" /></div>
+          <div class="field"><label for="stSchool">පාසල (අත්‍යවශ්‍ය නොවේ)</label><input type="text" id="stSchool" placeholder="පාසලේ නම" /></div>
+        </div>
+        <div class="field" style="margin-bottom: 16px;"><label for="stNote">අමතර සටහන් (අත්‍යවශ්‍ය නොවේ)</label><textarea id="stNote" rows="2"></textarea></div>
+        <div class="msg-preview" id="waRegPreview"><div class="msg-preview-title">WhatsApp Message Preview</div>*2027 onpointenglish — ශිෂ්‍ය ලියාපදිංචිය*
+නම: -
+ශ්‍රේණිය: -
+මධ්‍යස්ථානය: -
+පන්ති වර්ගය: -
+දුරකථන / WhatsApp: -</div>
+        <div class="form-actions"><button type="submit" class="btn btn-primary">WhatsApp වෙත යවන්න (071 171 6943)</button><button type="button" id="copyRegMsg" class="btn btn-dark">Message Copy කරන්න</button><button type="reset" class="btn btn-light">හිස් කරන්න</button></div>
+      </form>
+    </section>
+
+    <section id="online-register" class="section-block" data-toast="Online Class ලියාපදිංචිය">
+      <div class="section-head pop-reveal"><div><h2 class="section-title">Online Class - මුළු ලංකාවටම (Online ලියාපදිංචිය)</h2><p class="section-sub">පන්ති වේලාවන් සඳහා වෙනම Online ලියාපදිංචිය</p></div></div>
+      <form id="waOnlineRegForm" class="reg-card online-card pop-reveal">
+        <div class="reg-grid">
+          <div class="field"><label for="onName">ශිෂ්‍යයාගේ සම්පූර්ණ නම *</label><input type="text" id="onName" required placeholder="ශිෂ්‍යයාගේ නම" /></div>
+          <div class="field"><label for="onGrade">ශ්‍රේණිය (Grade) *</label><select id="onGrade" required><option value="">තෝරන්න</option><option value="Grades 1/5 (Scholarship)">Grades 1/5 (Scholarship)</option><option value="Grade 6">Grade 6</option><option value="Grade 7">Grade 7</option><option value="Grade 8">Grade 8</option><option value="Grade 9">Grade 9</option><option value="Grade 10">Grade 10</option><option value="Grade 11">Grade 11</option></select></div>
+          <div class="field"><label for="onDistrict">දිස්ත්‍රික්කය / ප්‍රදේශය *</label><input type="text" id="onDistrict" required placeholder="උදා: කුරුණෑගල / ගම්පහ" /></div>
+          <div class="field"><label for="onSlot">කැමති පන්ති වේලාව / වර්ගය *</label><input type="text" id="onSlot" required placeholder="උදා: Theory / Paper" /></div>
+          <div class="field"><label for="onPhone">WhatsApp අංකය *</label><input type="tel" id="onPhone" required placeholder="07X XXX XXXX" /></div>
+        </div>
+        <div class="field" style="margin-bottom: 16px;"><label for="onNote">අමතර සටහන් (අත්‍යවශ්‍ය නොවේ)</label><textarea id="onNote" rows="2"></textarea></div>
+        <div class="form-actions"><button type="submit" class="btn btn-dark">Online ලියාපදිංචිය WhatsApp වෙත යවන්න</button><button type="reset" class="btn btn-light">හිස් කරන්න</button></div>
+      </form>
+    </section>
+    <section id="free-card" class="section-block" data-toast="Free Card Register & Attendance">
+      <div class="section-head pop-reveal"><div><h2 class="section-title">Free Card Register &amp; Weekly Attendance</h2><p class="section-sub">කැමති අංක 4ක Student Code එකක් යොදා Register වන්න, Attendance Mark කරන්න සහ Admin Code (1647) මඟින් Records බලන්න</p></div></div>
+      <div class="freecard-grid">
+        <form id="fcRegisterForm" class="reg-card pop-reveal">
+          <span class="card-tag">STEP 01 • REGISTER</span>
+          <h3 style="margin-bottom: 12px; font-weight: 800; color: var(--black);">Free Card ලියාපදිංචිය</h3>
+          <div class="reg-grid">
+            <div class="field"><label for="fcRegYear">වර්ෂය (Year) *</label><input type="number" id="fcRegYear" value="2027" required /></div>
+            <div class="field"><label for="fcRegName">ශිෂ්‍යයාගේ නම *</label><input type="text" id="fcRegName" required placeholder="උදා: Nethmi Silva" /></div>
+            <div class="field"><label for="fcRegGrade">ශ්‍රේණිය (Grade) *</label><select id="fcRegGrade" required><option value="">තෝරන්න</option><option value="Grades 1/5">Grades 1/5</option><option value="Grade 6">Grade 6</option><option value="Grade 7">Grade 7</option><option value="Grade 8">Grade 8</option><option value="Grade 9">Grade 9</option><option value="Grade 10">Grade 10</option><option value="Grade 11">Grade 11</option></select></div>
+            <div class="field"><label for="fcRegCenter">මධ්‍යස්ථානය *</label><select id="fcRegCenter" required><option value="">තෝරන්න</option><option value="දැනුම - ගොඩවෙල">දැනුම - ගොඩවෙල</option><option value="Tera - අලව්ව">Tera - අලව්ව</option><option value="Online Class">Online Class</option></select></div>
+            <div class="field"><label for="fcRegPin">ඔබේ අංක 4ක Code එක *</label><input type="text" id="fcRegPin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" required placeholder="උදා: 4829" /></div>
+          </div>
+          <div class="form-actions"><button type="submit" id="fcRegSubmit" class="btn btn-primary">Free Card Register කරන්න</button><button type="reset" class="btn btn-light">හිස් කරන්න</button></div>
+          <div id="fcRegStatus" class="fc-status" role="status"></div>
+        </form>
+
+        <form id="fcMarkForm" class="reg-card online-card pop-reveal">
+          <span class="card-tag">STEP 02 • ATTENDANCE</span>
+          <h3 style="margin-bottom: 12px; font-weight: 800; color: var(--black);">Weekly Attendance Mark</h3>
+          <div class="reg-grid">
+            <div class="field"><label for="fcMkYear">වර්ෂය (Year) *</label><input type="number" id="fcMkYear" value="2027" required /></div>
+            <div class="field"><label for="fcMkName">ශිෂ්‍යයාගේ නම *</label><input type="text" id="fcMkName" required placeholder="Register කළ නම" /></div>
+            <div class="field"><label for="fcMkGrade">ශ්‍රේණිය (Grade) *</label><select id="fcMkGrade" required><option value="">තෝරන්න</option><option value="Grades 1/5">Grades 1/5</option><option value="Grade 6">Grade 6</option><option value="Grade 7">Grade 7</option><option value="Grade 8">Grade 8</option><option value="Grade 9">Grade 9</option><option value="Grade 10">Grade 10</option><option value="Grade 11">Grade 11</option></select></div>
+            <div class="field"><label for="fcMkCenter">මධ්‍යස්ථානය *</label><select id="fcMkCenter" required><option value="">තෝරන්න</option><option value="දැනුම - ගොඩවෙල">දැනුම - ගොඩවෙල</option><option value="Tera - අලව්ව">Tera - අලව්ව</option><option value="Online Class">Online Class</option></select></div>
+            <div class="field"><label for="fcMkPin">ඔබේ අංක 4ක Code එක *</label><input type="text" id="fcMkPin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" required placeholder="අංක 4ක Code එක" /></div>
+            <div class="field"><label for="fcMkPasscode">Class Passcode *</label><input type="text" id="fcMkPasscode" required placeholder="පන්තියේ Passcode එක" /></div>
+            <div class="field"><label for="fcMkMonth">මාසය (Month 1–12) *</label><select id="fcMkMonth" required><option value="1">1 - January</option><option value="2">2 - February</option><option value="3">3 - March</option><option value="4">4 - April</option><option value="5">5 - May</option><option value="6">6 - June</option><option value="7">7 - July</option><option value="8">8 - August</option><option value="9">9 - September</option><option value="10">10 - October</option><option value="11">11 - November</option><option value="12">12 - December</option></select></div>
+            <div class="field"><label for="fcMkWeek">සතිය (Week) *</label><select id="fcMkWeek" required><option value="1">Week 1</option><option value="2">Week 2</option><option value="3">Week 3</option><option value="4">Week 4</option><option value="5">Week 5</option></select></div>
+            <div class="field"><label for="fcMkStatus">තත්ත්වය (Status) *</label><select id="fcMkStatus" required><option value="Present">Present</option><option value="Absent">Absent</option></select></div>
+          </div>
+          <div class="form-actions"><button type="submit" id="fcMkSubmit" class="btn btn-dark">Attendance Mark කරන්න</button><button type="reset" class="btn btn-light">හිස් කරන්න</button></div>
+          <div id="fcMkStatus" class="fc-status" role="status"></div>
+        </form>
+      </div>
+
+      <div class="reg-card admin-box pop-reveal">
+        <span class="card-tag">ADMIN VIEW</span>
+        <h3 style="margin-bottom: 10px; font-weight: 800; color: var(--black);">Teacher / Admin Records View</h3>
+        <div class="reg-grid" style="margin-bottom: 10px;">
+          <div class="field"><label for="adminPinInput">Admin Code</label><input type="password" id="adminPinInput" inputmode="numeric" maxlength="4" placeholder="Admin Code ඇතුළත් කරන්න" /></div>
+          <div class="field" style="justify-content: flex-end;"><button type="button" id="loadAdminBtn" class="btn btn-primary">Records බලන්න</button></div>
+        </div>
+        <div id="fcAdminStatus" class="fc-status" role="status"></div>
+        <div id="adminResults" class="admin-table-wrap"></div>
+      </div>
+    </section>
+
+    <section id="faq" class="section-block" data-toast="පොදු ප්‍රශ්න (FAQ)">
+      <div class="section-head pop-reveal"><div><h2 class="section-title">නිතර අසන ප්‍රශ්න (FAQ)</h2></div></div>
+      <div class="faq-list">
+        <div class="faq-item pop-reveal"><button type="button" class="faq-q"><span>Student Code එක කුමක්ද?</span><span class="plus">+</span></button><div class="faq-a">Free Card Register වන විට ශිෂ්‍යයාට කැමති අංක 4ක code එකක් ඇතුළත් කළ හැක. Attendance mark කරන විට එම අංක 4ක code එකම භාවිත කරන්න.</div></div>
+        <div class="faq-item pop-reveal"><button type="button" class="faq-q"><span>ලියාපදිංචි වීමට හෝ විස්තර දැනගැනීමට කාටද කතා කරන්න ඕනේ?</span><span class="plus">+</span></button><div class="faq-a">රෝෂණ සෙනෙවිරත්න (onpointenglish) — දුරකථන / WhatsApp: 071 171 6943.</div></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section-block" data-toast="පන්ති ඡායාරූප">
+      <div class="section-head pop-reveal"><div><h2 class="section-title">පන්ති ඡායාරූප එකතුව</h2></div></div>
+      <div class="gallery-grid">
+        <div class="photo-card pop-reveal" data-photo="photo-1.JPG" data-caption="Photo 1"><img src="photo-1.JPG" alt="Photo 1" loading="lazy" /><div class="photo-caption">Photo 1</div></div>
+        <div class="photo-card pop-reveal" data-photo="photo-2.JPG" data-caption="Photo 2"><img src="photo-2.JPG" alt="Photo 2" loading="lazy" /><div class="photo-caption">Photo 2</div></div>
+        <div class="photo-card pop-reveal" data-photo="photo-3.JPG" data-caption="Photo 3"><img src="photo-3.JPG" alt="Photo 3" loading="lazy" /><div class="photo-caption">Photo 3</div></div>
+        <div class="photo-card pop-reveal" data-photo="photo-4.JPG" data-caption="Photo 4"><img src="photo-4.JPG" alt="Photo 4" loading="lazy" /><div class="photo-caption">Photo 4</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>ENGLISH</strong> — <strong>රෝෂණ සෙනෙවිරත්න</strong> (onpointenglish)</p>
+    <p>දුරකථන / WhatsApp: <strong>071 171 6943</strong></p>
+    <p class="footer-tagline">හීනවලට සෙනෙහසින් ❤️ ENGLISH</p>
+  </footer>
+
+  <button type="button" id="backToTop" class="back-top" aria-label="Back to top">↑</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="photoModal" class="modal-backdrop" aria-hidden="true"><div class="modal-box photo-modal" role="dialog" aria-modal="true"><div class="modal-head"><h3 id="photoModalTitle">ඡායාරූපය</h3><button type="button" class="modal-close" id="closePhotoModal" aria-label="Close">×</button></div><div class="modal-body"><img id="photoModalImg" src="" alt="" /><p id="photoModalCaption"></p></div></div></div>
+  <div id="doneModal" class="modal-backdrop" aria-hidden="true"><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="doneModalTitle"><div class="modal-head"><h3 id="doneModalTitle">SUBMITTED</h3><button type="button" class="modal-close" id="closeDoneModal" aria-label="Close">×</button></div><div class="modal-body" id="doneModalBody"></div></div></div>
+  <script>
+    const FREE_CARD_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzF-j5IZ5HPtmg8iEiOkRIF0ejaTU95icPRqvCs8r-r8fYVYzSlnzRfZqxHdKBVTnuPgGw/exec";
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      if (!msg) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    const popItems = document.querySelectorAll(".pop-reveal");
+    if ("IntersectionObserver" in window) {
+      const popObs = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-visible"); popObs.unobserve(en.target); } });
+      }, { threshold: 0.1 });
+      popItems.forEach((el) => popObs.observe(el));
+    } else {
+      popItems.forEach((el) => el.classList.add("is-visible"));
+    }
+
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const gradeBtns = document.querySelectorAll(".grade-btn");
+    const centerCards = document.querySelectorAll("[data-center-card]");
+    const slotItems = document.querySelectorAll(".slot-list li[data-grades]");
+    const searchInput = document.getElementById("slotSearch");
+    let activeGrade = "all";
+
+    function applyTimetableFilters() {
+      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      slotItems.forEach((li) => {
+        const textMatch = !q || li.textContent.toLowerCase().includes(q);
+        li.classList.toggle("hidden-slot", !textMatch);
+        li.classList.remove("grade-match", "grade-dim");
+        if (activeGrade !== "all" && textMatch) {
+          const list = (li.getAttribute("data-grades") || "").split(",");
+          li.classList.add(list.includes(activeGrade) ? "grade-match" : "grade-dim");
+        }
+      });
+    }
+
+    filterBtns.forEach((btn) => btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const val = btn.getAttribute("data-filter");
+      centerCards.forEach((card) => card.classList.toggle("hidden", !(val === "all" || card.getAttribute("data-center-card") === val)));
+    }));
+
+    gradeBtns.forEach((btn) => btn.addEventListener("click", () => {
+      gradeBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeGrade = btn.getAttribute("data-grade");
+      applyTimetableFilters();
+    }));
+
+    searchInput?.addEventListener("input", applyTimetableFilters);
+
+    const stGradeEl = document.getElementById("stGrade");
+    const stCenterEl = document.getElementById("stCenter");
+    const stClassTypeEl = document.getElementById("stClassType");
+    const waRegPreview = document.getElementById("waRegPreview");
+
+    function buildRegLines() {
+      const lines = [
+        "*2027 onpointenglish — ශිෂ්‍ය ලියාපදිංචිය*",
+        "නම: " + (document.getElementById("stName").value.trim() || "-"),
+        "ශ්‍රේණිය: " + (stGradeEl.value || "-"),
+        "මධ්‍යස්ථානය: " + (stCenterEl.value || "-"),
+        "පන්ති වර්ගය: " + (stClassTypeEl.value || "-"),
+        "දුරකථන / WhatsApp: " + (document.getElementById("stPhone").value.trim() || "-")
+      ];
+      const school = document.getElementById("stSchool").value.trim();
+      const note = document.getElementById("stNote").value.trim();
+      if (school) lines.push("පාසල: " + school);
+      if (note) lines.push("සටහන: " + note);
+      return lines;
+    }
+
+    function updateRegPreview() {
+      if (waRegPreview) waRegPreview.innerHTML = `<div class="msg-preview-title">WhatsApp Message Preview</div>${buildRegLines().join("\n")}`;
+    }
+
+    ["stName", "stGrade", "stCenter", "stClassType", "stPhone", "stSchool", "stNote"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) { el.addEventListener("input", updateRegPreview); el.addEventListener("change", updateRegPreview); }
+    });
+
+    document.getElementById("copyRegMsg")?.addEventListener("click", () => {
+      navigator.clipboard?.writeText(buildRegLines().join("\n"))
+        .then(() => showToast("WhatsApp message එක copy කළා!"))
+        .catch(() => showToast("Copy කරන්න බැරි වුණා"));
+    });
+
+    slotItems.forEach((li) => li.addEventListener("click", () => {
+      if (li.getAttribute("data-center-val") && stCenterEl) stCenterEl.value = li.getAttribute("data-center-val");
+      if (li.getAttribute("data-grade-val") && stGradeEl) stGradeEl.value = li.getAttribute("data-grade-val");
+      if (li.getAttribute("data-type-val") && stClassTypeEl) stClassTypeEl.value = li.getAttribute("data-type-val");
+      updateRegPreview();
+      showToast("තෝරාගත් පන්තිය form එකට ඇතුළත් කළා!");
+      document.getElementById("register").scrollIntoView({ behavior: "smooth" });
+    }));
+
+    const backToTopBtn = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => backToTopBtn.classList.toggle("visible", window.scrollY > 420));
+    backToTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    const waForm = document.getElementById("waRegForm");
+    waForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      window.open("https://wa.me/94711716943?text=" + encodeURIComponent(buildRegLines().join("\n")), "_blank", "noopener");
+    });
+    waForm?.addEventListener("reset", () => setTimeout(updateRegPreview, 10));
+
+    document.getElementById("waOnlineRegForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const lines = [
+        "*2027 onpointenglish — Online ලියාපදිංචිය (මුළු ලංකාවටම)*",
+        "නම: " + document.getElementById("onName").value.trim(),
+        "ශ්‍රේණිය: " + document.getElementById("onGrade").value,
+        "දිස්ත්‍රික්කය / ප්‍රදේශය: " + document.getElementById("onDistrict").value.trim(),
+        "කැමති පන්ති වේලාව / වර්ගය: " + document.getElementById("onSlot").value.trim(),
+        "WhatsApp අංකය: " + document.getElementById("onPhone").value.trim()
+      ];
+      const note = document.getElementById("onNote").value.trim();
+      if (note) lines.push("සටහන: " + note);
+      window.open("https://wa.me/94711716943?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+    });
+
+    const doneModal = document.getElementById("doneModal");
+    const doneModalTitle = document.getElementById("doneModalTitle");
+    const doneModalBody = document.getElementById("doneModalBody");
+    const closeDoneModal = document.getElementById("closeDoneModal");
+
+    function closeModal(m) {
+      if (!m) return;
+      m.classList.remove("open");
+      m.setAttribute("aria-hidden", "true");
+    }
+
+    function openSubmittedPopup(heading, badgeText, detailsHtml, serverMsg) {
+      if (!doneModal || !doneModalTitle || !doneModalBody) return;
+      doneModalTitle.textContent = heading;
+      doneModalBody.innerHTML = `
+        <span class="done-badge">${badgeText}</span>
+        <p style="font-weight:800; color:#0e6b36; font-size:1.02rem; margin-bottom:8px;">${serverMsg || "සාර්ථකව Submit වුණා!"}</p>
+        <div class="done-summary">${detailsHtml}</div>
+        <button type="button" class="btn btn-primary" id="doneOkBtn">හරි (OK)</button>
+      `;
+      doneModal.classList.add("open");
+      doneModal.setAttribute("aria-hidden", "false");
+      document.getElementById("doneOkBtn")?.addEventListener("click", () => closeModal(doneModal));
+    }
+
+    closeDoneModal?.addEventListener("click", () => closeModal(doneModal));
+    doneModal?.addEventListener("click", (e) => { if (e.target === doneModal) closeModal(doneModal); });
+
+    function setStatusBox(el, type, msg) {
+      if (!el) return;
+      el.className = type ? ("fc-status " + type) : "fc-status";
+      el.textContent = msg;
+    }
+
+    function is4DigitCode(val) {
+      return /^[0-9]{4}$/.test(String(val || "").trim());
+    }
+
+    function callAppsScript(paramsObj) {
+      return new Promise((resolve, reject) => {
+        const cbName = "onpointCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        const script = document.createElement("script");
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error("Request timeout"));
+        }, 15000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = (data) => {
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          cleanup();
+          reject(new Error("Script load failed"));
+        };
+
+        const qs = new URLSearchParams({ ...paramsObj, callback: cbName }).toString();
+        script.src = `${FREE_CARD_WEB_APP_URL}?${qs}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    const fcRegisterForm = document.getElementById("fcRegisterForm");
+    const fcRegSubmit = document.getElementById("fcRegSubmit");
+    const fcRegStatus = document.getElementById("fcRegStatus");
+
+    fcRegisterForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setStatusBox(fcRegStatus, "", "");
+      const pin = document.getElementById("fcRegPin").value.trim();
+      if (!is4DigitCode(pin)) {
+        setStatusBox(fcRegStatus, "err", "කරුණාකර අංක 4ක Code එකක් (0-9) ඇතුළත් කරන්න.");
+        return;
+      }
+      if (fcRegSubmit) { fcRegSubmit.disabled = true; fcRegSubmit.textContent = "Submit වෙමින්..."; }
+
+      const payload = {
+        action: "register",
+        year: document.getElementById("fcRegYear").value.trim(),
+        name: document.getElementById("fcRegName").value.trim(),
+        grade: document.getElementById("fcRegGrade").value,
+        center: document.getElementById("fcRegCenter").value,
+        pin
+      };
+
+      try {
+        const result = await callAppsScript(payload);
+        if (result && result.ok) {
+          const msg = result.message || "සාර්ථකව Submit වුණා! Free Card Register සම්පූර්ණයි.";
+          setStatusBox(fcRegStatus, "ok", msg);
+          showToast("සාර්ථකව Submit වුණා!");
+          openSubmittedPopup(
+            "SUBMITTED — Free Card Registered",
+            "SUCCESSFULLY SUBMITTED ✅",
+            `<p><strong>Year:</strong> ${payload.year}</p><p><strong>Name:</strong> ${payload.name}</p><p><strong>Grade:</strong> ${payload.grade}</p><p><strong>Center:</strong> ${payload.center}</p><p><strong>4-Digit Code:</strong> ${payload.pin}</p>`,
+            msg
+          );
+          fcRegisterForm.reset();
+          document.getElementById("fcRegYear").value = "2027";
+        } else {
+          setStatusBox(fcRegStatus, "err", (result && result.message) || "Submit කිරීම සාර්ථක වුණේ නැහැ.");
+        }
+      } catch (err) {
+        setStatusBox(fcRegStatus, "err", "Error: " + err.message);
+      } finally {
+        if (fcRegSubmit) { fcRegSubmit.disabled = false; fcRegSubmit.textContent = "Free Card Register කරන්න"; }
+      }
+    });
+
+    const fcMarkForm = document.getElementById("fcMarkForm");
+    const fcMkSubmit = document.getElementById("fcMkSubmit");
+    const fcMkStatus = document.getElementById("fcMkStatus");
+
+    fcMarkForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setStatusBox(fcMkStatus, "", "");
+      const pin = document.getElementById("fcMkPin").value.trim();
+      if (!is4DigitCode(pin)) {
+        setStatusBox(fcMkStatus, "err", "කරුණාකර ඔබේ අංක 4ක Code එක ඇතුළත් කරන්න.");
+        return;
+      }
+      if (fcMkSubmit) { fcMkSubmit.disabled = true; fcMkSubmit.textContent = "Submit වෙමින්..."; }
+
+      const payload = {
+        action: "mark",
+        year: document.getElementById("fcMkYear").value.trim(),
+        name: document.getElementById("fcMkName").value.trim(),
+        grade: document.getElementById("fcMkGrade").value,
+        center: document.getElementById("fcMkCenter").value,
+        pin,
+        passcode: document.getElementById("fcMkPasscode").value.trim(),
+        month: String(document.getElementById("fcMkMonth").value),
+        week: String(document.getElementById("fcMkWeek").value),
+        status: document.getElementById("fcMkStatus").value
+      };
+
+      try {
+        const result = await callAppsScript(payload);
+        if (result && result.ok) {
+          const msg = result.message || "සාර්ථකව Submit වුණා! Weekly Attendance සටහන් කළා.";
+          setStatusBox(fcMkStatus, "ok", msg);
+          showToast("සාර්ථකව Submit වුණා!");
+          openSubmittedPopup(
+            "SUBMITTED — Attendance Marked",
+            "SUCCESSFULLY SUBMITTED ✅",
+            `<p><strong>Name:</strong> ${payload.name}</p><p><strong>Grade &amp; Center:</strong> ${payload.grade} • ${payload.center}</p><p><strong>Month / Week:</strong> Month ${payload.month} • Week ${payload.week}</p><p><strong>Status:</strong> ${payload.status}</p>`,
+            msg
+          );
+        } else {
+          setStatusBox(fcMkStatus, "err", (result && result.message) || "Submit කිරීම සාර්ථක වුණේ නැහැ.");
+        }
+      } catch (err) {
+        setStatusBox(fcMkStatus, "err", "Error: " + err.message);
+      } finally {
+        if (fcMkSubmit) { fcMkSubmit.disabled = false; fcMkSubmit.textContent = "Attendance Mark කරන්න"; }
+      }
+    });
+
+    const loadAdminBtn = document.getElementById("loadAdminBtn");
+    const adminPinInput = document.getElementById("adminPinInput");
+    const fcAdminStatus = document.getElementById("fcAdminStatus");
+    const adminResults = document.getElementById("adminResults");
+
+    loadAdminBtn?.addEventListener("click", async () => {
+      const pin = (adminPinInput ? adminPinInput.value : "").trim();
+      if (!pin) { setStatusBox(fcAdminStatus, "err", "කරුණාකර Admin Code එක ඇතුළත් කරන්න."); return; }
+      loadAdminBtn.disabled = true;
+      loadAdminBtn.textContent = "Loading...";
+      setStatusBox(fcAdminStatus, "", "");
+      try {
+        const data = await callAppsScript({ action: "admin", pin });
+        if (!data || !data.ok) {
+          setStatusBox(fcAdminStatus, "err", (data && data.message) || "Admin Code එක වැරදියි.");
+          if (adminResults) adminResults.innerHTML = "";
+          return;
+        }
+        setStatusBox(fcAdminStatus, "ok", `Done! Students: ${(data.students || []).length} • Attendance: ${(data.attendance || []).length}`);
+        const stRows = (data.students || []).slice(0, 30).map((s) => `<tr><td>${s.year}</td><td>${s.name}</td><td>${s.grade}</td><td>${s.center}</td><td>${s.pin}</td></tr>`).join("");
+        const attRows = (data.attendance || []).slice(0, 40).map((a) => `<tr><td>${a.name}</td><td>${a.grade}</td><td>${a.center}</td><td>M${a.month} W${a.week}</td><td><strong>${a.status}</strong></td></tr>`).join("");
+        if (adminResults) {
+          adminResults.innerHTML = `
+            <h4 style="margin:12px 0 6px; font-weight:800;">Registered Students (Latest 30)</h4>
+            <table class="admin-table"><thead><tr><th>Year</th><th>Name</th><th>Grade</th><th>Center</th><th>4-Digit Code</th></tr></thead><tbody>${stRows || "<tr><td colspan='5'>No students yet</td></tr>"}</tbody></table>
+            <h4 style="margin:18px 0 6px; font-weight:800;">Attendance Records (Latest 40)</h4>
+            <table class="admin-table"><thead><tr><th>Name</th><th>Grade</th><th>Center</th><th>Period</th><th>Status</th></tr></thead><tbody>${attRows || "<tr><td colspan='5'>No attendance yet</td></tr>"}</tbody></table>
+          `;
+        }
+      } catch (err) {
+        setStatusBox(fcAdminStatus, "err", "Error: " + err.message);
+      } finally {
+        loadAdminBtn.disabled = false;
+        loadAdminBtn.textContent = "Records බලන්න";
+      }
+    });
+
+    document.querySelectorAll(".faq-q").forEach((btn) => btn.addEventListener("click", () => {
+      const item = btn.closest(".faq-item");
+      item.classList.toggle("open");
+      const plus = btn.querySelector(".plus");
+      if (plus) plus.textContent = item.classList.contains("open") ? "−" : "+";
+    }));
+
+    const photoModal = document.getElementById("photoModal");
+    document.querySelectorAll(".photo-card").forEach((card) => card.addEventListener("click", () => {
+      document.getElementById("photoModalTitle").textContent = card.getAttribute("data-caption");
+      document.getElementById("photoModalImg").src = card.getAttribute("data-photo");
+      document.getElementById("photoModalCaption").textContent = card.getAttribute("data-caption");
+      photoModal.classList.add("open");
+      photoModal.setAttribute("aria-hidden", "false");
+    }));
+    document.getElementById("closePhotoModal")?.addEventListener("click", () => closeModal(photoModal));
+    photoModal?.addEventListener("click", (e) => { if (e.target === photoModal) closeModal(photoModal); });
+  </script>
+</body>
+</html>
