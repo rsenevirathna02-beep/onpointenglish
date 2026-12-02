@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>onpointenglish — 2027 Portal</title>
+
+  <!-- Link Preview (bg-poster.PNG) -->
+  <meta property="og:title" content="onpointenglish — 2027 කාලසටහන" />
+  <meta property="og:description" content="දැනුම-ගොඩවෙල & Tera - අලව්ව & Online - මුළු ලංකාවටම | WhatsApp: 071 171 69 43" />
+  <meta property="og:image" content="bg-poster.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="bg-poster.PNG" />
+
+  <style>
+    :root {
+      --red: #d91b24;
+      --red-bright: #ff2632;
+      --red-dark: #9c0e15;
+      --online-red: #b80d18;
+      --gold: #d4af37;
+      --gold-bright: #e5c158;
+      --gold-dark: #8c6a08;
+      --black: #111111;
+      --dark-2: #1c1c1e;
+      --white: #ffffff;
+      --border: #e2e2e8;
+      --text: #18181b;
+      --muted: #555555;
+      --ok-bg: #e7f7ed;
+      --ok-text: #146c38;
+      --err-bg: #fdecec;
+      --err-text: #b42318;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    @keyframes popZoomFromFar {
+      0% {
+        opacity: 0;
+        transform: scale(0.45) translateY(28px);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(1.04) translateY(-3px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes clickPopPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(0.92); }
+      75% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .clicked-anim {
+      animation: clickPopPulse 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        linear-gradient(rgba(12, 12, 14, 0.72), rgba(12, 12, 14, 0.84)),
+        url("bg-poster.PNG") center / cover fixed no-repeat;
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .brand-red { color: var(--red-bright); }
+
+    /* Topic SVG Icon styling */
+    .topic-svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .icon-gap {
+      gap: 7px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(17, 17, 17, 0.96);
+      color: var(--white);
+      border-bottom: 4px solid var(--red);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .bw-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.25);
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 2px var(--red);
+      animation: popZoomFromFar 0.65s ease both;
+    }
+
+    .brand {
+      font-size: 1.72rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+      animation: popZoomFromFar 0.65s ease both;
+    }
+
+    .top-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sound-btn {
+      background: #27272a;
+      color: var(--white);
+      border: 1px solid #444;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wa-btn {
+      background: var(--red);
+      color: var(--white);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      background: var(--dark-2);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid #2e2e32;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .nav-links a.gold-nav {
+      background: #241d08;
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .nav-links a.online-nav {
+      background: #2b060a;
+      border-color: var(--red-bright);
+      color: #ff8a90;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        linear-gradient(rgba(10, 10, 12, 0.42), rgba(10, 10, 12, 0.72)),
+        url("hero-banner.JPG") center / cover no-repeat;
+      color: var(--white);
+      padding: 46px 18px;
+      text-align: center;
+      border-bottom: 3px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      background: rgba(14, 14, 16, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 18px;
+      padding: 24px 18px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+      animation: popZoomFromFar 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero p {
+      color: #ffffff;
+      background: rgba(217, 27, 36, 0.32);
+      border: 1px solid rgba(255, 50, 60, 0.6);
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 11px 17px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-red:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
+      color: #161204;
+      border: 1px solid var(--gold-dark);
+      padding: 11px 17px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.38);
+    }
+
+    .btn-light {
+      background: var(--white);
+      color: var(--black);
+      border: none;
+      padding: 11px 17px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-gray {
+      background: #e9e9ee;
+      color: var(--black);
+      border: none;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    .section-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      animation: popZoomFromFar 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--red);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .inst-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .inst-btn {
+      background: #18181b;
+      color: var(--white);
+      border: 2px solid #2e2e34;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      animation: popZoomFromFar 0.65s ease both;
+    }
+
+    .inst-btn:hover { transform: scale(1.02); }
+
+    .inst-btn.active {
+      background: #28080b;
+      border-color: var(--red-bright);
+      box-shadow: 0 6px 18px rgba(217, 27, 36, 0.28);
+    }
+
+    .inst-btn-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .inst-btn-sub {
+      font-size: 0.83rem;
+      color: #d4d4d8;
+      margin-top: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .tt-box {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--red);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      animation: popZoomFromFar 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .tt-box.selected-tt {
+      transform: scale(1.02);
+      border-color: var(--red-bright);
+      box-shadow: 0 10px 24px rgba(217, 27, 36, 0.18);
+      background: #fff9f9;
+    }
+
+    .tt-box h3 {
+      font-size: 1.1rem;
+      color: var(--black);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tt-sub {
+      color: var(--red-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .tt-details { display: block; }
+    .tt-details.collapsed { display: none; }
+
+    .tt-group { margin-bottom: 12px; }
+
+    .tt-group-title {
+      font-weight: 800;
+      color: var(--red-dark);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      border-bottom: 1px dashed #ddd;
+      padding-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tt-list {
+      list-style: none;
+      font-size: 0.92rem;
+    }
+
+    .tt-list li {
+      padding: 4px 0;
+      border-bottom: 1px solid #f0f0f3;
+    }
+
+    /* Online - මුළු ලංකාවටම (Single Red Theme) */
+    .online-section {
+      background: linear-gradient(145deg, #2d0408 0%, #59070d 55%, #380409 100%);
+      color: #ffffff;
+      border: 2px solid #e11d28;
+    }
+
+    .online-section .section-title {
+      color: #ffffff;
+      border-bottom-color: #ff4d57;
+    }
+
+    .online-badge {
+      background: #9e0b14;
+      color: #ffffff;
+      border: 1px solid #ff6b72;
+    }
+
+    .online-box {
+      background: rgba(120, 6, 14, 0.55);
+      border: 1.5px solid #e11d28;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      color: #ffffff;
+      animation: popZoomFromFar 0.65s ease both;
+    }
+
+    .online-box label,
+    .online-box h3,
+    .online-box p {
+      color: #ffffff;
+    }
+
+    .online-box input,
+    .online-box select {
+      background: #fff5f5;
+      color: #3a0307;
+      border: 1.5px solid #d91b24;
+    }
+
+    .btn-online-red {
+      background: #c8101c;
+      color: #ffffff;
+      border: 1px solid #ff525c;
+      padding: 11px 17px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-online-red:hover { background: #8f0811; }
+
+    /* System Tabs & Gold Win your Free Card */
+    .sys-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    @media (max-width: 640px) {
+      .sys-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .sys-tab-btn {
+      background: #f0f0f4;
+      color: var(--black);
+      border: 1.5px solid var(--border);
+      padding: 10px 8px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      animation: popZoomFromFar 0.55s ease both;
+    }
+
+    .sys-tab-btn.active {
+      background: var(--red);
+      color: var(--white);
+      border-color: var(--red);
+    }
+
+    .sys-tab-btn.gold-tab {
+      background: #f7eed0;
+      color: #6b4f05;
+      border-color: var(--gold);
+    }
+
+    .sys-tab-btn.gold-tab.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
+      color: #161204;
+      border-color: var(--gold-dark);
+    }
+
+    .sys-panel { display: none; }
+    .sys-panel.active {
+      display: block;
+      animation: popZoomFromFar 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #panel-freecard {
+      background: linear-gradient(180deg, #fbf4dc 0%, #f3e2a6 100%);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px;
+      color: #5e4504;
+    }
+
+    #panel-freecard h3,
+    #panel-freecard label,
+    #panel-freecard p {
+      color: #694d05;
+    }
+
+    #panel-freecard input,
+    #panel-freecard select {
+      border-color: var(--gold-dark);
+      background: #fffdf5;
+      color: #473302;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffe8ea;
+      color: var(--red-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .badge-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
+      color: #161204;
+    }
+
+    .field { margin-bottom: 13px; }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d4d4dc;
+      border-radius: 9px;
+      font-size: 0.98rem;
+      background: var(--white);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: none;
+      white-space: pre-line;
+    }
+
+    .msg.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
+    .msg.err { display: block; background: var(--err-bg); color: var(--err-text); }
+
+    .records-wrap {
+      margin-top: 16px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .wa-box {
+      background: #141416;
+      color: var(--white);
+      border-radius: 12px;
+      padding: 16px;
+      border-left: 5px solid var(--red);
+    }
+
+    .wa-num {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #ff6b72;
+      margin: 8px 0;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      background: #fcfcfd;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    details p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #eee;
+      transition: transform 0.25s ease;
+      animation: popZoomFromFar 0.65s ease both;
+    }
+
+    .gallery img:hover { transform: scale(1.06); }
+
+    footer {
+      background: rgba(17, 17, 17, 0.96);
+      color: var(--white);
+      text-align: center;
+      padding: 22px 16px;
+      margin-top: 30px;
+      border-top: 4px solid var(--red);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="top-bar">
+        <div class="brand-group">
+          <img src="photo-2.JPG" alt="onpointenglish Logo" class="bw-logo" />
+          <div class="brand"><span class="brand-red">on</span>point<span class="brand-red">english</span></div>
+        </div>
+        <div class="top-right-controls">
+          <button type="button" id="soundToggleBtn" class="sound-btn" onclick="toggleSound()">
+            <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <span>Sound: ON</span>
+          </button>
+          <a class="wa-btn" href="https://wa.me/94711716943" target="_blank" rel="noopener">
+            <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>WhatsApp: 071 171 69 43</span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#timetable">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>2027 කාලසටහන</span>
+        </a>
+        <a href="#online-section" class="online-nav">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>Online - මුළු ලංකාවටම</span>
+        </a>
+        <a href="#system" onclick="openSysTab('register')">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <line x1="20" y1="8" x2="20" y2="14"></line>
+            <line x1="23" y1="11" x2="17" y2="11"></line>
+          </svg>
+          <span>ලියාපදිංචිය</span>
+        </a>
+        <a href="#system" class="gold-nav" onclick="openSysTab('freecard')">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+          </svg>
+          <span>Win your Free Card</span>
+        </a>
+        <a href="#system" onclick="openSysTab('attendance')">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="9 11 12 14 22 4"></polyline>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Attendance</span>
+        </a>
+        <a href="#system" onclick="openSysTab('records')">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          </svg>
+          <span>Records</span>
+        </a>
+        <a href="#faq">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>ප්‍රශ්න</span>
+        </a>
+        <a href="#gallery">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>ඡායාරූප</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>2027 <span class="brand-red">on</span>point<span class="brand-red">english</span> කාලසටහන</h1>
+      <p>දැනුම-ගොඩවෙල &amp; Tera - අලව්ව &amp; Online - මුළු ලංකාවටම</p>
+      <div class="hero-actions">
+        <a class="btn-red" href="#system" onclick="openSysTab('register')">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+          </svg>
+          <span>ලියාපදිංචිය</span>
+        </a>
+        <a class="btn-gold" href="#system" onclick="openSysTab('freecard')">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span>Win your Free Card</span>
+        </a>
+        <a class="btn-red" href="#online-section">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>Online - මුළු ලංකාවටම</span>
+        </a>
+        <a class="btn-light" href="#timetable">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>2027 කාලසටහන</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- 2027 TIMETABLES (CLICK INSTITUTE TO SHOW ALL) -->
+    <section id="timetable" class="section-card">
+      <h2 class="section-title">
+        <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>2027 <span class="brand-red">on</span>point<span class="brand-red">english</span> කාලසටහන</span>
+      </h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">
+        අදාළ ආයතනය මත click කර 2027 කාලසටහන බලන්න:
+      </p>
+
+      <div class="inst-selector">
+        <button type="button" id="inst-btn-godawela" class="inst-btn active" onclick="selectInstitute('godawela')">
+          <div class="inst-btn-title">
+            <span style="display:inline-flex; align-items:center; gap:7px;">
+              <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>දැනුම-ගොඩවෙල</span>
+            </span>
+            <span>▼</span>
+          </div>
+          <div class="inst-btn-sub">2027 කාලසටහන (Theory, Scholarship, Paper, Reading &amp; Writing)</div>
+        </button>
+
+        <button type="button" id="inst-btn-alawwa" class="inst-btn active" onclick="selectInstitute('alawwa')">
+          <div class="inst-btn-title">
+            <span style="display:inline-flex; align-items:center; gap:7px;">
+              <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Tera - අලව්ව</span>
+            </span>
+            <span>▼</span>
+          </div>
+          <div class="inst-btn-sub">onpointenglish 2027 කාලසටහන (Theory &amp; Paper Class)</div>
+        </button>
+      </div>
+
+      <div class="grid-2">
+        <!-- GODAWELA -->
+        <div id="tt-card-godawela" class="tt-box" onclick="selectInstitute('godawela')">
+          <h3>
+            <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>2027 <span class="brand-red">on</span>point<span class="brand-red">english</span> කාලසටහන</span>
+          </h3>
+          <div class="tt-sub">දැනුම-ගොඩවෙල</div>
+
+          <div id="tt-details-godawela" class="tt-details">
+            <div class="tt-group">
+              <div class="tt-group-title">Theory Class</div>
+              <ul class="tt-list">
+                <li><strong>Grade 6</strong> - සෙන.11:00am - 01:00pm</li>
+                <li><strong>Grade 7</strong> - බ්‍රහස්පතින්දා 05:30pm - 07:30pm</li>
+                <li><strong>Grade 8</strong> - සෙන. 07:00am - 09:00am</li>
+                <li><strong>Grade 9</strong> - අහගරු. 05:30pm - 07:30pm</li>
+                <li><strong>Grade 10</strong> - සෙන. 09:00am - 11:00am</li>
+                <li><strong>Grade 11</strong> - සෙන. 06:00pm - 10:00pm</li>
+              </ul>
+            </div>
+
+            <div class="tt-group">
+              <div class="tt-group-title">English for Scholarship</div>
+              <ul class="tt-list">
+                <li><strong>Grades 1/5</strong> සෙන. 01:00pm - 03:00pm</li>
+              </ul>
+            </div>
+
+            <div class="tt-group">
+              <div class="tt-group-title">09/10/11 Paper Class</div>
+              <ul class="tt-list">
+                <li>සෙන. 03:00pm - 05:00pm</li>
+              </ul>
+            </div>
+
+            <div class="tt-group">
+              <div class="tt-group-title">6/7/8 Reading &amp; Writing Class</div>
+              <ul class="tt-list">
+                <li>සෙන. 05:00pm - 06:00pm</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ALAWWA -->
+        <div id="tt-card-alawwa" class="tt-box" onclick="selectInstitute('alawwa')">
+          <h3>
+            <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span><span class="brand-red">on</span>point<span class="brand-red">english</span> 2027 කාලසටහන</span>
+          </h3>
+          <div class="tt-sub">Tera - අලව්ව</div>
+
+          <div id="tt-details-alawwa" class="tt-details">
+            <div class="tt-group">
+              <div class="tt-group-title">Theory</div>
+              <ul class="tt-list">
+                <li><strong>Grade 11</strong> ඉරිදා 07:30 - 09:30am</li>
+                <li><strong>Garde 10</strong> ඉරිදා 09:30 - 11:30am</li>
+                <li><strong>Grade 09</strong> ඉරිදා 11:30am- 01:30pm</li>
+                <li><strong>Grade 08</strong> ඉරිදා 01:30 - 03:30pm</li>
+                <li><strong>Grade 07</strong> ඉරිදා 03:30 - 05:30pm</li>
+                <li><strong>Grade 06</strong> ඉරිදා 05:30 - 07:30pm</li>
+              </ul>
+            </div>
+
+            <div class="tt-group">
+              <div class="tt-group-title">Paper Class</div>
+              <ul class="tt-list">
+                <li><strong>Grades 10/11</strong> ඉරිදා 07:30 - 09:30pm</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONLINE - මුළු ලංකාවටම (SINGLE RED THEME + ONLINE REGISTER) -->
+    <section id="online-section" class="section-card online-section">
+      <span class="badge online-badge">
+        <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <span>ONLINE - මුළු ලංකාවටම</span>
+      </span>
+      <h2 class="section-title">
+        <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <span>Online - මුළු ලංකාවටම</span>
+      </h2>
+
+      <div class="online-box">
+        <p style="margin-bottom:14px; font-weight:600;">
+          මුළු ලංකාවටම Online පන්ති සමඟ සම්බන්ධ වීමට පහතින් වෙනම <strong>Online Register</strong> වන්න.
+        </p>
+
+        <form id="onlineRegisterForm" autocomplete="off" onsubmit="submitOnlineRegister(event)">
+          <div class="field">
+            <label>
+              <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"></rect></svg>
+              <span>වර්ෂය (Year) *</span>
+            </label>
+            <input type="text" id="onYear" value="2027" autocomplete="off" required />
+          </div>
+
+          <div class="field">
+            <label>
+              <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <span>ශිෂ්‍යයාගේ නම (Name) *</span>
+            </label>
+            <input type="text" id="onName" placeholder="නම ඇතුළත් කරන්න" autocomplete="off" required />
+          </div>
+
+          <div class="field">
+            <label>
+              <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path></svg>
+              <span>ශ්‍රේණිය (Grade) *</span>
+            </label>
+            <select id="onGrade" required>
+              <option value="">තෝරන්න</option>
+              <option>Grade 1</option>
+              <option>Grade 5</option>
+              <option>Grade 6</option>
+              <option>Grade 7</option>
+              <option>Grade 8</option>
+              <option>Grade 9</option>
+              <option>Grade 10</option>
+              <option>Grade 11</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>
+              <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle></svg>
+              <span>මධ්‍යස්ථානය (Center) *</span>
+            </label>
+            <input type="text" id="onCenter" value="Online - මුළු ලංකාවටම" readonly />
+          </div>
+
+          <div class="field">
+            <label>
+              <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <span>ඔබේ අංක 4ක Code එක (Student PIN) *</span>
+            </label>
+            <input type="text" id="onPin" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="අංක 4ක් ඇතුළත් කරන්න" autocomplete="off" autocorrect="off" spellcheck="false" required />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="onBtn" class="btn-online-red">
+              <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Online Register කරන්න</span>
+            </button>
+            <button type="reset" class="btn-online-red" onclick="clearMsg('onMsg')">
+              <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              <span>හිස් කරන්න</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="onMsg" class="msg"></div>
+      </div>
+    </section>
+    <!-- SYSTEM SECTION -->
+    <section id="system" class="section-card">
+      <h2 class="section-title">
+        <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+        <span>ලියාපදිංචිය, Win your Free Card &amp; Attendance</span>
+      </h2>
+
+      <div class="sys-tabs">
+        <button type="button" id="btn-tab-register" class="sys-tab-btn active" onclick="openSysTab('register')">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+          <span>ලියාපදිංචිය</span>
+        </button>
+        <button type="button" id="btn-tab-freecard" class="sys-tab-btn gold-tab" onclick="openSysTab('freecard')">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+          <span>Win your Free Card</span>
+        </button>
+        <button type="button" id="btn-tab-attendance" class="sys-tab-btn" onclick="openSysTab('attendance')">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          <span>Attendance</span>
+        </button>
+        <button type="button" id="btn-tab-records" class="sys-tab-btn" onclick="openSysTab('records')">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+          <span>Records</span>
+        </button>
+      </div>
+
+      <!-- 1. ලියාපදිංචිය -->
+      <div id="panel-register" class="sys-panel active">
+        <span class="badge">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle></svg>
+          <span>ලියාපදිංචිය</span>
+        </span>
+        <h3 style="margin-bottom:12px;">ශිෂ්‍ය ලියාපදිංචිය (Student Registration)</h3>
+
+        <form id="registerForm" autocomplete="off" onsubmit="submitRegister(event, 'regMsg', 'regBtn')">
+          <div class="field">
+            <label>වර්ෂය (Year) *</label>
+            <input type="text" id="regYear" value="2027" autocomplete="off" required />
+          </div>
+
+          <div class="field">
+            <label>ශිෂ්‍යයාගේ නම (Name) *</label>
+            <input type="text" id="regName" placeholder="නම ඇතුළත් කරන්න" autocomplete="off" required />
+          </div>
+
+          <div class="field">
+            <label>ශ්‍රේණිය (Grade) *</label>
+            <select id="regGrade" required>
+              <option value="">තෝරන්න</option>
+              <option>Grade 1</option>
+              <option>Grade 5</option>
+              <option>Grade 6</option>
+              <option>Grade 7</option>
+              <option>Grade 8</option>
+              <option>Grade 9</option>
+              <option>Grade 10</option>
+              <option>Grade 11</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>මධ්‍යස්ථානය (Center) *</label>
+            <select id="regCenter" required>
+              <option value="">තෝරන්න</option>
+              <option>දැනුම-ගොඩවෙල</option>
+              <option>Tera - අලව්ව</option>
+              <option>Online - මුළු ලංකාවටම</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>ඔබේ අංක 4ක Code එක (Student PIN) *</label>
+            <input type="text" id="regPin" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="අංක 4ක් ඇතුළත් කරන්න" autocomplete="off" autocorrect="off" spellcheck="false" required />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="regBtn" class="btn-red">ලියාපදිංචි කරන්න</button>
+            <button type="reset" class="btn-gray" onclick="clearMsg('regMsg')">හිස් කරන්න</button>
+          </div>
+        </form>
+
+        <div id="regMsg" class="msg"></div>
+      </div>
+
+      <!-- 2. WIN YOUR FREE CARD (GOLD) -->
+      <div id="panel-freecard" class="sys-panel">
+        <span class="badge badge-gold">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+          <span>WIN YOUR FREE CARD</span>
+        </span>
+        <h3 style="margin-bottom:8px;">Win your Free Card</h3>
+        <p style="margin-bottom:14px; font-size:0.93rem;">
+          Free Card සඳහා ලියාපදිංචි වීමට ඔබේ විස්තර සහ අංක 4ක Student PIN එක ඇතුළත් කරන්න.
+        </p>
+
+        <form id="freeCardForm" autocomplete="off" onsubmit="submitFreeCard(event)">
+          <div class="field">
+            <label>වර්ෂය (Year) *</label>
+            <input type="text" id="fcYear" value="2027" autocomplete="off" required />
+          </div>
+
+          <div class="field">
+            <label>ශිෂ්‍යයාගේ නම (Name) *</label>
+            <input type="text" id="fcName" placeholder="නම ඇතුළත් කරන්න" autocomplete="off" required />
+          </div>
+
+          <div class="field">
+            <label>ශ්‍රේණිය (Grade) *</label>
+            <select id="fcGrade" required>
+              <option value="">තෝරන්න</option>
+              <option>Grade 1</option>
+              <option>Grade 5</option>
+              <option>Grade 6</option>
+              <option>Grade 7</option>
+              <option>Grade 8</option>
+              <option>Grade 9</option>
+              <option>Grade 10</option>
+              <option>Grade 11</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>මධ්‍යස්ථානය (Center) *</label>
+            <select id="fcCenter" required>
+              <option value="">තෝරන්න</option>
+              <option>දැනුම-ගොඩවෙල</option>
+              <option>Tera - අලව්ව</option>
+              <option>Online - මුළු ලංකාවටම</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>ඔබේ අංක 4ක Code එක (Student PIN) *</label>
+            <input type="text" id="fcPin" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="අංක 4ක් ඇතුළත් කරන්න" autocomplete="off" autocorrect="off" spellcheck="false" required />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="fcBtn" class="btn-gold">Win your Free Card Submit කරන්න</button>
+            <button type="reset" class="btn-gray" onclick="clearMsg('fcMsg')">හිස් කරන්න</button>
+          </div>
+        </form>
+
+        <div id="fcMsg" class="msg"></div>
+      </div>
+
+      <!-- 3. ATTENDANCE -->
+      <div id="panel-attendance" class="sys-panel">
+        <span class="badge">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          <span>ATTENDANCE</span>
+        </span>
+        <h3 style="margin-bottom:12px;">Weekly Attendance Mark</h3>
+
+        <form id="attForm" autocomplete="off" onsubmit="submitAttendance(event)">
+          <div class="field">
+            <label>
+              <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <span>මාසය (Month) *</span>
+            </label>
+            <select id="attMonth" required>
+              <option value="">මාසය තෝරන්න</option>
+              <option value="1">1 - January (ජනවාරි)</option>
+              <option value="2">2 - February (පෙබරවාරි)</option>
+              <option value="3">3 - March (මාර්තු)</option>
+              <option value="4">4 - April (අප්‍රේල්)</option>
+              <option value="5">5 - May (මැයි)</option>
+              <option value="6">6 - June (ජූනි)</option>
+              <option value="7">7 - July (ජූලි)</option>
+              <option value="8">8 - August (අගෝස්තු)</option>
+              <option value="9">9 - September (සැප්තැම්බර්)</option>
+              <option value="10">10 - October (ඔක්තෝබර්)</option>
+              <option value="11">11 - November (නොවැම්බර්)</option>
+              <option value="12">12 - December (දෙසැම්බර්)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>
+              <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span>සතිය (Week) *</span>
+            </label>
+            <select id="attWeek" required>
+              <option value="">සතිය තෝරන්න</option>
+              <option value="1">Week 1</option>
+              <option value="2">Week 2</option>
+              <option value="3">Week 3</option>
+              <option value="4">Week 4</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Class Passcode *</label>
+            <input type="text" id="attPasscode" placeholder="Passcode ඇතුළත් කරන්න" autocomplete="off" autocorrect="off" spellcheck="false" required />
+          </div>
+
+          <div class="field">
+            <label>වර්ෂය (Year) *</label>
+            <input type="text" id="attYear" value="2027" autocomplete="off" required />
+          </div>
+
+          <div class="field">
+            <label>ශිෂ්‍යයාගේ නම (Name) *</label>
+            <input type="text" id="attName" placeholder="නම ඇතුළත් කරන්න" autocomplete="off" required />
+          </div>
+
+          <div class="field">
+            <label>ශ්‍රේණිය (Grade) *</label>
+            <select id="attGrade" required>
+              <option value="">තෝරන්න</option>
+              <option>Grade 1</option>
+              <option>Grade 5</option>
+              <option>Grade 6</option>
+              <option>Grade 7</option>
+              <option>Grade 8</option>
+              <option>Grade 9</option>
+              <option>Grade 10</option>
+              <option>Grade 11</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>මධ්‍යස්ථානය (Center) *</label>
+            <select id="attCenter" required>
+              <option value="">තෝරන්න</option>
+              <option>දැනුම-ගොඩවෙල</option>
+              <option>Tera - අලව්ව</option>
+              <option>Online - මුළු ලංකාවටම</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>ඔබේ අංක 4ක Code එක (Student PIN) *</label>
+            <input type="text" id="attPin" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="අංක 4ක් ඇතුළත් කරන්න" autocomplete="off" autocorrect="off" spellcheck="false" required />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="attBtn" class="btn-red">Attendance Submit කරන්න</button>
+            <button type="reset" class="btn-gray" onclick="clearMsg('attMsg')">හිස් කරන්න</button>
+          </div>
+        </form>
+
+        <div id="attMsg" class="msg"></div>
+      </div>
+
+      <!-- 4. RECORDS -->
+      <div id="panel-records" class="sys-panel">
+        <span class="badge">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+          <span>ADMIN • RECORDS</span>
+        </span>
+        <h3 style="margin-bottom:12px;">View Records</h3>
+
+        <form id="recForm" autocomplete="off" onsubmit="loadRecords(event)">
+          <div class="field">
+            <label>Admin PIN *</label>
+            <input type="text" id="adminPin" maxlength="4" inputmode="numeric" placeholder="Admin PIN ඇතුළත් කරන්න" autocomplete="off" autocorrect="off" spellcheck="false" required />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="recBtn" class="btn-red">Records බලන්න</button>
+          </div>
+        </form>
+
+        <div id="recMsg" class="msg"></div>
+        <div id="recOutput" class="records-wrap"></div>
+      </div>
+    </section>
+
+    <!-- WHATSAPP CONTACT -->
+    <section id="contact" class="section-card">
+      <h2 class="section-title">
+        <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        <span>WhatsApp සම්බන්ධතාවය</span>
+      </h2>
+      <div class="wa-box">
+        <p>සම්බන්ධවීමට හා <span class="brand-red">on</span>point<span class="brand-red">english</span> Class පිළිබඳ තොරතුරු සදහ සම්බන්ධ කරන්න</p>
+        <div class="wa-num">071 171 69 43</div>
+        <a class="btn-red" href="https://wa.me/94711716943" target="_blank" rel="noopener">
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          <span>WhatsApp හරහා සම්බන්ධ වන්න</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-card">
+      <h2 class="section-title">
+        <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <span>නිතර අසන ප්‍රශ්න (FAQ)</span>
+      </h2>
+      <details>
+        <summary>
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle></svg>
+          <span>ලියාපදිංචිය, Online Register සහ Win your Free Card කරන්නේ කොහොමද?</span>
+        </summary>
+        <p>අදාළ section/tab එක තෝරා Year, Name, Grade, Center, සහ අංක 4ක Student PIN එක ඇතුළත් කර Submit කරන්න.</p>
+      </details>
+      <details>
+        <summary>
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 11 12 14 22 4"></polyline></svg>
+          <span>Attendance mark කළ පසු කුමක් පෙන්වයිද?</span>
+        </summary>
+        <p>Attendance submit වූ වහාම "Attendance සාර්ථකව Submit වුණා!" ලෙස තිරයේ පෙන්වයි.</p>
+      </details>
+      <details>
+        <summary>
+          <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          <span>පන්ති තොරතුරු සඳහා කාවද සම්බන්ධ කරගන්නේ?</span>
+        </summary>
+        <p>සම්බන්ධවීමට හා onpointenglish Class පිළිබඳ තොරතුරු සදහ 071 171 69 43 WhatsApp අංකය සම්බන්ධ කරන්න.</p>
+      </details>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section-card">
+      <h2 class="section-title">
+        <svg class="topic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        <span>ඡායාරූප (Gallery)</span>
+      </h2>
+      <div class="gallery">
+        <img src="bg-poster.PNG" alt="Poster" />
+        <img src="hero-banner.JPG" alt="Banner" />
+        <img src="photo-2.JPG" alt="Logo Photo" />
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    සම්බන්ධවීමට හා <span class="brand-red">on</span>point<span class="brand-red">english</span> Class පිළිබඳ තොරතුරු සදහ සම්බන්ධ කරන්න: <strong>071 171 69 43</strong><br />
+    හීනවලට සෙනෙහසින් ❤️ <span class="brand-red">ENGLISH</span> — Roshana Senevirathna
+  </footer>
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjG6joMYhrwW-RReUmIewaCZTjQSb1f62mMVKbNd1R_veSIDqgBZalRE35MwUbSxJiHw/exec";
+    let cbCounter = 0;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playClickSound() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) audioCtx = new AudioContextClass();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(620, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(240, audioCtx.currentTime + 0.065);
+
+        gain.gain.setValueAtTime(0.16, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.075);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("soundToggleBtn");
+      if (btn) {
+        const span = btn.querySelector("span");
+        if (span) span.textContent = soundEnabled ? "Sound: ON" : "Sound: OFF";
+      }
+      if (soundEnabled) playClickSound();
+    }
+
+    document.addEventListener("click", function (ev) {
+      const target = ev.target.closest("button, a, summary, .tt-box");
+      if (!target) return;
+      playClickSound();
+      target.classList.remove("clicked-anim");
+      void target.offsetWidth;
+      target.classList.add("clicked-anim");
+    });
+
+    function selectInstitute(inst) {
+      const gBtn = document.getElementById("inst-btn-godawela");
+      const aBtn = document.getElementById("inst-btn-alawwa");
+      const gCard = document.getElementById("tt-card-godawela");
+      const aCard = document.getElementById("tt-card-alawwa");
+      const gDet = document.getElementById("tt-details-godawela");
+      const aDet = document.getElementById("tt-details-alawwa");
+
+      const isGodawela = inst === "godawela";
+      gBtn.classList.toggle("active", isGodawela);
+      aBtn.classList.toggle("active", !isGodawela);
+
+      gCard.classList.toggle("selected-tt", isGodawela);
+      aCard.classList.toggle("selected-tt", !isGodawela);
+
+      gDet.classList.toggle("collapsed", !isGodawela);
+      aDet.classList.toggle("collapsed", isGodawela);
+
+      const activeDet = isGodawela ? gDet : aDet;
+      activeDet.style.animation = "none";
+      void activeDet.offsetWidth;
+      activeDet.style.animation = "popZoomFromFar 0.55s cubic-bezier(0.22, 1, 0.36, 1) both";
+    }
+
+    function openSysTab(name) {
+      ["register", "freecard", "attendance", "records"].forEach(t => {
+        const panel = document.getElementById("panel-" + t);
+        const btn = document.getElementById("btn-tab-" + t);
+        const isActive = t === name;
+        btn.classList.toggle("active", isActive);
+        panel.classList.remove("active");
+        if (isActive) {
+          void panel.offsetWidth;
+          panel.classList.add("active");
+        }
+      });
+    }
+
+    function jsonpRequest(params, timeoutMs = 15000) {
+      return new Promise((resolve, reject) => {
+        const cbName = "onpoint_cb_" + Date.now() + "_" + (++cbCounter);
+        const script = document.createElement("script");
+        let done = false;
+
+        const timer = setTimeout(() => {
+          if (done) return;
+          done = true;
+          cleanup();
+          reject(new Error("Script load failed (timeout)."));
+        }, timeoutMs);
+
+        function cleanup() {
+          clearTimeout(timer);
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        }
+
+        window[cbName] = function (data) {
+          if (done) return;
+          done = true;
+          cleanup();
+          resolve(data);
+        };
+
+        const query = new URLSearchParams({
+          ...params,
+          callback: cbName
+        });
+
+        script.src = SCRIPT_URL + "?" + query.toString();
+        script.onerror = function () {
+          if (done) return;
+          done = true;
+          cleanup();
+          reject(new Error("Script load failed"));
+        };
+
+        document.body.appendChild(script);
+      });
+    }
+
+    function setMsg(id, text, isOk) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = "msg " + (isOk ? "ok" : "err");
+    }
+
+    function clearMsg(id) {
+      const el = document.getElementById(id);
+      el.textContent = "";
+      el.className = "msg";
+    }
+
+    async function submitOnlineRegister(e) {
+      e.preventDefault();
+      const btn = document.getElementById("onBtn");
+      btn.disabled = true;
+      setMsg("onMsg", "Online Register Submit වෙමින්...", true);
+
+      try {
+        const res = await jsonpRequest({
+          action: "register",
+          year: document.getElementById("onYear").value.trim(),
+          name: document.getElementById("onName").value.trim(),
+          grade: document.getElementById("onGrade").value.trim(),
+          center: document.getElementById("onCenter").value.trim(),
+          pin: document.getElementById("onPin").value.trim()
+        });
+
+        const text = res.ok
+          ? ("Online ලියාපදිංචිය සාර්ථකව Submit වුණා! " + (res.message || ""))
+          : (res.message || "දෝෂයක් සිදු වුණා.");
+        setMsg("onMsg", text, Boolean(res.ok));
+        if (res.ok) {
+          document.getElementById("onlineRegisterForm").reset();
+          document.getElementById("onYear").value = "2027";
+          document.getElementById("onCenter").value = "Online - මුළු ලංකාවටම";
+        }
+      } catch (err) {
+        setMsg("onMsg", "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitRegister(e, msgId, btnId) {
+      e.preventDefault();
+      const btn = document.getElementById(btnId);
+      btn.disabled = true;
+      setMsg(msgId, "Submit වෙමින්...", true);
+
+      try {
+        const res = await jsonpRequest({
+          action: "register",
+          year: document.getElementById("regYear").value.trim(),
+          name: document.getElementById("regName").value.trim(),
+          grade: document.getElementById("regGrade").value.trim(),
+          center: document.getElementById("regCenter").value.trim(),
+          pin: document.getElementById("regPin").value.trim()
+        });
+
+        const text = res.ok
+          ? ("ලියාපදිංචිය සාර්ථකව Submit වුණා! " + (res.message || ""))
+          : (res.message || "දෝෂයක් සිදු වුණා.");
+        setMsg(msgId, text, Boolean(res.ok));
+        if (res.ok) {
+          document.getElementById("registerForm").reset();
+          document.getElementById("regYear").value = "2027";
+        }
+      } catch (err) {
+        setMsg(msgId, "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitFreeCard(e) {
+      e.preventDefault();
+      const btn = document.getElementById("fcBtn");
+      btn.disabled = true;
+      setMsg("fcMsg", "Free Card Submit වෙමින්...", true);
+
+      try {
+        const res = await jsonpRequest({
+          action: "register",
+          year: document.getElementById("fcYear").value.trim(),
+          name: document.getElementById("fcName").value.trim(),
+          grade: document.getElementById("fcGrade").value.trim(),
+          center: document.getElementById("fcCenter").value.trim(),
+          pin: document.getElementById("fcPin").value.trim()
+        });
+
+        const text = res.ok
+          ? ("Win your Free Card සාර්ථකව Submit වුණා! " + (res.message || ""))
+          : (res.message || "දෝෂයක් සිදු වුණා.");
+        setMsg("fcMsg", text, Boolean(res.ok));
+        if (res.ok) {
+          document.getElementById("freeCardForm").reset();
+          document.getElementById("fcYear").value = "2027";
+        }
+      } catch (err) {
+        setMsg("fcMsg", "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitAttendance(e) {
+      e.preventDefault();
+      const btn = document.getElementById("attBtn");
+      btn.disabled = true;
+      setMsg("attMsg", "Attendance Submit වෙමින්...", true);
+
+      try {
+        const res = await jsonpRequest({
+          action: "mark",
+          passcode: document.getElementById("attPasscode").value.trim(),
+          year: document.getElementById("attYear").value.trim(),
+          name: document.getElementById("attName").value.trim(),
+          grade: document.getElementById("attGrade").value.trim(),
+          center: document.getElementById("attCenter").value.trim(),
+          month: document.getElementById("attMonth").value.trim(),
+          week: document.getElementById("attWeek").value.trim(),
+          pin: document.getElementById("attPin").value.trim(),
+          status: "Present"
+        });
+
+        const text = res.ok
+          ? ("Attendance සාර්ථකව Submit වුණා! " + (res.message || ""))
+          : (res.message || "දෝෂයක් සිදු වුණා.");
+        setMsg("attMsg", text, Boolean(res.ok));
+        if (res.ok) {
+          document.getElementById("attForm").reset();
+          document.getElementById("attYear").value = "2027";
+        }
+      } catch (err) {
+        setMsg("attMsg", "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function loadRecords(e) {
+      e.preventDefault();
+      const btn = document.getElementById("recBtn");
+      const out = document.getElementById("recOutput");
+      const enteredPin = document.getElementById("adminPin").value.trim();
+
+      btn.disabled = true;
+      out.innerHTML = "";
+      setMsg("recMsg", "Records ලබා ගනිමින්...", true);
+
+      try {
+        const res = await jsonpRequest({
+          action: "records",
+          adminPin: enteredPin
+        });
+
+        if (!res.ok) {
+          setMsg("recMsg", res.message || "Admin PIN එක වැරදියි.", false);
+          return;
+        }
+
+        clearMsg("recMsg");
+        const students = res.students || [];
+        const attendance = res.attendance || [];
+
+        out.innerHTML = `
+          <h3>Registered Students (${students.length})</h3>
+          ${renderTable(students)}
+          <h3 style="margin-top:20px;">Attendance Records (${attendance.length})</h3>
+          ${renderTable(attendance)}
+        `;
+      } catch (err) {
+        setMsg("recMsg", "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderTable(rows) {
+      if (!rows.length) return "<p style='color:#666; margin-top:6px;'>දත්ත නැත.</p>";
+      const headers = Object.keys(rows[0]);
+      const ths = headers.map(h => `<th>${escapeHtml(h)}</th>`).join("");
+      const trs = rows.map(r => {
+        const tds = headers.map(h => `<td>${escapeHtml(String(r[h] ?? ""))}</td>`).join("");
+        return `<tr>${tds}</tr>`;
+      }).join("");
+      return `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+  </script>
+</body>
+</html>
