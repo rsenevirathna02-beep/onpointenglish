@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>onpointE-Online — 2027 Online Registration</title>
+
+  <style>
+    :root {
+      --red: #d91b24;
+      --red-bright: #ff2632;
+      --red-dark: #8c0910;
+      --black: #111111;
+      --white: #ffffff;
+      --ok-bg: #dcfce7;
+      --ok-text: #14532d;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; max-width: 100%; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(155deg, #0c0c0f 0%, #260508 55%, #111115 100%);
+      color: var(--white);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes logoPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 2px #fff, 0 0 12px rgba(255, 38, 50, 0.5); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 2px var(--red-bright), 0 0 20px rgba(255, 38, 50, 0.85); }
+    }
+
+    @keyframes brandPop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .brand-red { color: var(--red-bright); }
+
+    header {
+      background: rgba(14, 14, 17, 0.97);
+      border-bottom: 3px solid var(--red);
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .nav-inner { max-width: 880px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+
+    .logo-img {
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+      filter: grayscale(100%) contrast(1.25); border: 2px solid var(--white);
+      animation: logoPulse 2.8s ease-in-out infinite;
+    }
+
+    .brand-title { font-size: 1.4rem; font-weight: 900; animation: brandPop 2.5s ease-in-out infinite; }
+    .top-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      border-radius: 999px; font-size: 0.78rem; font-weight: 800; text-decoration: none;
+      color: var(--white); background: #24242b; border: 1px solid #454552; cursor: pointer;
+    }
+
+    .pill.red { background: var(--red); border-color: var(--red-bright); }
+    .pill.green { background: #15803d; border-color: #4ade80; }
+
+    .container { max-width: 880px; margin: 16px auto 30px; padding: 0 12px; }
+
+    .hero-box {
+      background: linear-gradient(135deg, rgba(165, 14, 24, 0.34), rgba(18, 18, 22, 0.92));
+      border: 1.5px solid rgba(255, 38, 50, 0.55); border-radius: 16px;
+      padding: 20px 14px; text-align: center; margin-bottom: 16px;
+    }
+
+    .tag {
+      display: inline-block; background: var(--red); color: var(--white);
+      font-size: 0.74rem; font-weight: 900; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
+    }
+
+    .hero-box h1 { font-size: 1.65rem; font-weight: 900; margin-bottom: 6px; }
+    .hero-box p { font-size: 0.9rem; color: #f4f4f5; }
+
+    .card {
+      background: var(--white); color: #18181b; border-radius: 14px; padding: 16px;
+      margin-bottom: 16px; border: 2px solid var(--red); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-title {
+      font-size: 1.15rem; font-weight: 900; color: var(--black);
+      padding-bottom: 8px; margin-bottom: 12px; border-bottom: 2px solid var(--red);
+    }
+
+    .tt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .tt-box { background: #fafafa; border: 1.5px solid #e4e4e7; border-top: 4px solid var(--red); border-radius: 11px; padding: 12px; }
+    .tt-box h3 { font-size: 0.98rem; font-weight: 900; color: var(--red-dark); margin-bottom: 8px; }
+    .tt-list { list-style: none; font-size: 0.88rem; }
+    .tt-list li { padding: 5px 0; border-bottom: 1px dashed #e4e4e7; }
+
+    .note-box { background: #fff1f2; border-left: 5px solid var(--red); color: #4c0519; padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 800; margin-bottom: 4px; color: #111111; }
+    .field input, .field select { width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; background: #ffffff; color: #111111; }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .btn-red { background: var(--red); color: var(--white); border: none; padding: 10px 15px; border-radius: 9px; font-weight: 800; font-size: 0.88rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-gray { background: #e4e4e7; color: var(--black); border: none; padding: 10px 14px; border-radius: 9px; font-weight: 800; font-size: 0.86rem; cursor: pointer; }
+    .btn-wa { background: #15803d; color: var(--white); border: 1px solid #4ade80; padding: 10px 14px; border-radius: 9px; font-weight: 800; font-size: 0.86rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-del { background: #b91c1c; color: var(--white); border: none; padding: 5px 10px; border-radius: 7px; font-weight: 800; font-size: 0.78rem; cursor: pointer; }
+
+    .msg { margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 800; display: none; word-break: break-word; }
+    .msg.ok { display: block; background: var(--ok-bg); color: var(--ok-text); border: 1px solid #86efac; }
+    .msg.err { display: block; background: var(--err-bg); color: var(--err-text); border: 1px solid #fca5a5; }
+
+    .wa-alert { display: none; margin-top: 12px; background: #f0fdf4; border: 1.5px solid #16a34a; border-radius: 10px; padding: 11px; color: #14532d; }
+    .wa-alert.show { display: block; }
+    .wa-pre { white-space: pre-wrap; background: #ffffff; border: 1px dashed #86efac; padding: 8px; border-radius: 8px; font-size: 0.8rem; margin: 6px 0; color: #111827; }
+
+    .share-qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; align-items: center; }
+    .qr-box { background: #fafafa; border: 1.5px solid #e4e4e7; border-radius: 12px; padding: 12px; text-align: center; }
+    .qr-box img { width: 175px; height: 175px; object-fit: contain; background: #ffffff; padding: 8px; border: 1px solid #d4d4d8; border-radius: 10px; margin: 6px auto; display: block; }
+    .link-copy-box { background: #f4f4f5; border: 1px solid #d4d4d8; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; word-break: break-all; margin: 8px 0; color: #111111; }
+
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { border: 1px solid #d4d4d8; padding: 7px 8px; text-align: left; }
+    th { background: #111111; color: #ffffff; }
+
+    footer { text-align: center; padding: 18px 12px 28px; font-size: 0.84rem; color: #e4e4e7; border-top: 2px solid var(--red); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand-wrap">
+        <img src="photo-2.JPG" alt="onpointE-Online Logo" class="logo-img" />
+        <div class="brand-title"><span class="brand-red">on</span>pointE-<span class="brand-red">Online</span></div>
+      </div>
+
+      <div class="top-btns">
+        <a href="#register-card" class="pill red">Register Now</a>
+        <a href="#" class="pill green" onclick="sharePageWhatsApp(event)">Share Link</a>
+        <a href="https://wa.me/94711716943" target="_blank" rel="noopener" class="pill">WhatsApp: 071 171 6943</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero-box">
+      <span class="tag">ලංකාවටම • ONLINE • onpointenglish</span>
+      <h1><span class="brand-red">on</span>pointE-<span class="brand-red">Online</span></h1>
+      <p>2027 Theory and Paper කාලසටහන &amp; Online ශිෂ්‍ය ලියාපදිංචිය</p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">කාලසටහන — ලංකාවටම Online (onpointenglish) • 2027 Theory and Paper</h2>
+      <div class="tt-grid">
+        <div class="tt-box">
+          <h3>2027 Theory කාලසටහන</h3>
+          <ul class="tt-list">
+            <li><strong>Grade 6</strong> — සදුදා 06:00pm - 08:00pm</li>
+            <li><strong>Grade 7</strong> — බදාදා 06:00pm - 08:00pm</li>
+            <li><strong>Grade 8</strong> — බ්‍රහස්පතින්දා 06:00pm - 08:00pm</li>
+            <li><strong>Grade 9</strong> — සදුදා 08:00pm - 10:00pm</li>
+            <li><strong>Grade 10</strong> — බදාදා 08:00pm - 10:00pm</li>
+            <li><strong>Grade 11</strong> — බ්‍රහස්පතින්දා 08:00pm - 10:00pm</li>
+          </ul>
+        </div>
+
+        <div class="tt-box">
+          <h3>O/L Revision + Paper Class</h3>
+          <ul class="tt-list">
+            <li><strong>Grades 10/11</strong> — සිකුරාදා 06:00pm - 09:00pm</li>
+          </ul>
+          <p style="margin-top:10px; font-size:0.84rem; color:#3f3f46;">
+            <strong>විමසීම් / WhatsApp:</strong> 071 171 6943
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="register-card" class="card">
+      <h2 class="card-title">Online ලියාපදිංචිය (Register — 4-Digit PIN)</h2>
+      <div class="note-box">
+        ලියාපදිංචි වන විට ඔබට කැමති <strong>අංක 4ක PIN Code එකක්</strong> ඇතුළත් කරන්න.
+      </div>
+
+      <form id="onlineOnlyForm" autocomplete="off" onsubmit="handleOnlineRegister(event)">
+        <div class="field">
+          <label>වර්ෂය (Year) *</label>
+          <input type="text" id="regYear" value="2027" required />
+        </div>
+        <div class="field">
+          <label>ශිෂ්‍යයාගේ නම (Student Name) *</label>
+          <input type="text" id="regName" placeholder="නම ඇතුළත් කරන්න" required />
+        </div>
+        <div class="field">
+          <label>ශ්‍රේණිය / පන්තිය (Grade / Class) *</label>
+          <select id="regGrade" required>
+            <option value="">තෝරන්න</option>
+            <option value="Grade 6 (Theory - සදුදා 06:00pm - 08:00pm)">Grade 6 — සදුදා 06:00pm - 08:00pm</option>
+            <option value="Grade 7 (Theory - බදාදා 06:00pm - 08:00pm)">Grade 7 — බදාදා 06:00pm - 08:00pm</option>
+            <option value="Grade 8 (Theory - බ්‍රහස්පතින්දා 06:00pm - 08:00pm)">Grade 8 — බ්‍රහස්පතින්දා 06:00pm - 08:00pm</option>
+            <option value="Grade 9 (Theory - සදුදා 08:00pm - 10:00pm)">Grade 9 — සදුදා 08:00pm - 10:00pm</option>
+            <option value="Grade 10 (Theory - බදාදා 08:00pm - 10:00pm)">Grade 10 — බදාදා 08:00pm - 10:00pm</option>
+            <option value="Grade 11 (Theory - බ්‍රහස්පතින්දා 08:00pm - 10:00pm)">Grade 11 — බ්‍රහස්පතින්දා 08:00pm - 10:00pm</option>
+            <option value="Grades 10/11 (O/L Revision + Paper - සිකුරාදා 06:00pm - 09:00pm)">Grades 10/11 O/L Revision + Paper — සිකුරාදා 06:00pm - 09:00pm</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>WhatsApp / දුරකථන අංකය *</label>
+          <input type="tel" id="regPhone" placeholder="07X XXX XXXX" required />
+        </div>
+        <div class="field">
+          <label>ඔබේ අංක 4ක PIN Code එක *</label>
+          <input type="text" id="regPin" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="අංක 4ක් (උදා: 1234)" required />
+        </div>
+        <div class="btn-row">
+          <button type="submit" id="regBtn" class="btn-red">Register කරන්න</button>
+          <button type="reset" class="btn-gray" onclick="resetRegState()">හිස් කරන්න</button>
+          <a href="https://wa.me/94711716943" target="_blank" rel="noopener" class="btn-wa">WhatsApp: 071 171 6943</a>
+        </div>
+      </form>
+
+      <div id="regMsg" class="msg"></div>
+
+      <div id="waAlertBox" class="wa-alert">
+        <strong>WhatsApp වෙත විස්තර යැවීම:</strong>
+        <div id="waAlertPre" class="wa-pre"></div>
+        <a id="waAlertBtn" href="#" target="_blank" rel="noopener" class="btn-wa">WhatsApp හරහා යවන්න (071 171 6943)</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">QR Code &amp; Share Link</h2>
+      <div class="share-qr-grid">
+        <div class="qr-box">
+          <div style="font-weight:900; font-size:0.9rem;">Scan කර Page එකට එන්න</div>
+          <img id="dynamicQrImg" src="" alt="onpointE-Online QR Code" />
+          <div style="font-size:0.78rem; color:#52525b;">Camera / QR Scanner එකෙන් Scan කරන්න</div>
+        </div>
+        <div>
+          <div style="font-weight:900; font-size:0.92rem; margin-bottom:4px;">Page Share Link:</div>
+          <div id="pageLinkText" class="link-copy-box"></div>
+          <div class="btn-row">
+            <button type="button" class="btn-red" onclick="copyShareLink()">Copy Link</button>
+            <button type="button" class="btn-wa" onclick="sharePageWhatsApp(event)">Share on WhatsApp</button>
+          </div>
+          <div id="shareMsg" class="msg"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Registered Students බැලීම (Admin PIN: 0813)</h2>
+      <form onsubmit="viewRegisteredAdmin(event)">
+        <div class="field">
+          <label>Admin PIN *</label>
+          <input type="password" id="adminPinInput" maxlength="4" inputmode="numeric" placeholder="Admin PIN ඇතුළත් කරන්න" required />
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn-red">Register වූ අය බලන්න</button>
+        </div>
+      </form>
+      <div id="adminMsg" class="msg"></div>
+      <div id="adminTableWrap" class="table-wrap"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>onpointE-Online</strong> • WhatsApp: <strong>071 171 6943</strong><br />
+    හීනවලට සෙනෙහසින් ❤️ <span class="brand-red">ENGLISH</span> — Roshana Senevirathna
+  </footer>
+
+  <script>
+    const ADMIN_PIN = "0813";
+    const WA_NUMBER = "94711716943";
+    const STORAGE_KEY = "onpointE_online_registrations_v1";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjG6joMYhrwW-RReUmIewaCZTjQSb1f62mMVKbNd1R_veSIDqgBZalRE35MwUbSxJiHw/exec";
+    let cbCount = 0;
+
+    function getSiteUrl() {
+      return window.location.href && window.location.href.startsWith("http")
+        ? window.location.href
+        : "https://onpointenglish.vercel.app/online.html";
+    }
+
+    function initQrAndLink() {
+      const url = getSiteUrl();
+      document.getElementById("pageLinkText").textContent = url;
+      document.getElementById("dynamicQrImg").src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(url);
+    }
+
+    function showMsg(id, text, ok) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = "msg " + (ok ? "ok" : "err");
+    }
+
+    function resetRegState() {
+      const m = document.getElementById("regMsg");
+      m.textContent = ""; m.className = "msg";
+      document.getElementById("waAlertBox").classList.remove("show");
+    }
+
+    function copyShareLink() {
+      const url = getSiteUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showMsg("shareMsg", "Link එක Copy වුණා!", true)).catch(() => fallbackCopy(url));
+      } else fallbackCopy(url);
+    }
+
+    function fallbackCopy(url) {
+      const inp = document.createElement("input");
+      inp.value = url; document.body.appendChild(inp); inp.select();
+      document.execCommand("copy"); inp.remove();
+      showMsg("shareMsg", "Link එක Copy වුණා!", true);
+    }
+
+    function sharePageWhatsApp(e) {
+      if (e) e.preventDefault();
+      const txt = ["onpointE-Online — 2027 Theory and Paper කාලසටහන", "ලංකාවටම Online • onpointenglish", getSiteUrl()].join("\n");
+      window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
+    }
+
+    function readLocalRegs() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) { return []; }
+    }
+
+    function saveLocalRegs(list) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function jsonpCall(params) {
+      return new Promise((resolve, reject) => {
+        const cb = "onpointe_cb_" + Date.now() + "_" + (++cbCount);
+        const sc = document.createElement("script");
+        const tm = setTimeout(() => { cleanup(); reject(new Error("Timeout")); }, 12000);
+        function cleanup() { clearTimeout(tm); sc.remove(); try { delete window[cb]; } catch (e) { window[cb] = undefined; } }
+        window[cb] = d => { cleanup(); resolve(d); };
+        sc.src = SCRIPT_URL + "?" + new URLSearchParams({ ...params, callback: cb }).toString();
+        sc.onerror = () => { cleanup(); reject(new Error("Network error")); };
+        document.body.appendChild(sc);
+      });
+    }
+
+    async function handleOnlineRegister(e) {
+      e.preventDefault();
+      const btn = document.getElementById("regBtn"); btn.disabled = true;
+      const record = {
+        year: document.getElementById("regYear").value.trim(),
+        name: document.getElementById("regName").value.trim(),
+        grade: document.getElementById("regGrade").value.trim(),
+        phone: document.getElementById("regPhone").value.trim(),
+        pin: document.getElementById("regPin").value.trim(),
+        center: "Online - ලංකාවටම",
+        date: new Date().toLocaleDateString("si-LK")
+      };
+      const list = readLocalRegs(); list.unshift(record); saveLocalRegs(list);
+      try {
+        await jsonpCall({ action: "register", year: record.year, name: record.name, grade: record.grade, center: "Online - මුළු ලංකාවටම", pin: record.pin });
+      } catch (err) {}
+
+      showMsg("regMsg", `Register සාර්ථකයි! ${record.name} — ඔබේ PIN Code: ${record.pin}`, true);
+      const waMsg = ["📌 onpointE-Online Registration", `🔹 Year: ${record.year}`, `🔹 Name: ${record.name}`, `🔹 Class: ${record.grade}`, `🔹 Phone: ${record.phone}`, `🔹 PIN: ${record.pin}`].join("\n");
+      document.getElementById("waAlertPre").textContent = waMsg;
+      document.getElementById("waAlertBtn").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waMsg);
+      document.getElementById("waAlertBox").classList.add("show");
+      document.getElementById("onlineOnlyForm").reset();
+      document.getElementById("regYear").value = "2027";
+      btn.disabled = false;
+    }
+
+    function escHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function viewRegisteredAdmin(e) {
+      e.preventDefault();
+      if (document.getElementById("adminPinInput").value.trim() !== ADMIN_PIN) {
+        return showMsg("adminMsg", "Admin PIN වැරදියි.", false);
+      }
+      const m = document.getElementById("adminMsg"); m.textContent = ""; m.className = "msg";
+      drawAdminTable();
+    }
+
+    function drawAdminTable() {
+      const list = readLocalRegs(), wrap = document.getElementById("adminTableWrap");
+      if (!list.length) { wrap.innerHTML = "<p style='color:#52525b; margin-top:8px;'>තවම registrations නැත.</p>"; return; }
+      wrap.innerHTML =
+        `<table><thead><tr><th>Name</th><th>Class</th><th>Phone</th><th>PIN</th><th>Date</th><th>Delete</th></tr></thead><tbody>` +
+        list.map((r, idx) => `<tr><td>${escHtml(r.name)}</td><td>${escHtml(r.grade)}</td><td>${escHtml(r.phone)}</td><td>${escHtml(r.pin)}</td><td>${escHtml(r.date)}</td><td><button type="button" class="btn-del" onclick="deleteRegRow(${idx})">Delete</button></td></tr>`).join("") +
+        `</tbody></table>`;
+    }
+
+    function deleteRegRow(idx) {
+      if (document.getElementById("adminPinInput").value.trim() !== ADMIN_PIN) return;
+      const list = readLocalRegs(); list.splice(idx, 1); saveLocalRegs(list); drawAdminTable();
+    }
+
+    initQrAndLink();
+  </script>
+</body>
+</html>
